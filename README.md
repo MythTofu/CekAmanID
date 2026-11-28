@@ -1,4 +1,4 @@
-# CekAman.id — Deteksi Dini Penipuan Digital
+# CekAman.id | Deteksi Dini Penipuan Digital
 
 Sistem berbasis pengetahuan (*Knowledge-Based System*) menggunakan metode penalaran runut maju (**Forward Chaining**) untuk mendeteksi dini indikasi penipuan digital berbasis pesan singkat (SMS maupun aplikasi perpesanan), seperti *Malware Sniffing (.apk)*, *Phishing Website*, *Social Engineering*, dan *Scamming*.
 
