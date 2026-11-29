@@ -226,7 +226,7 @@ function jalankanForwardChaining(fakta) {
 }
 
 // ============================================================
-// SMART TEXT SCANNER (EKSTRAKSI INDIKATOR + AUTO-RESIZE)
+// 1. SMART TEXT SCANNER (EKSTRAKSI INDIKATOR + AUTO-RESIZE)
 // ============================================================
 
 const rawMessageInput = document.getElementById("rawMessageInput");
@@ -248,12 +248,10 @@ function ekstrakIndikatorDariTeks(teks) {
     detected.add("G01");
   }
 
-  // G02: Lampiran .apk
   if (/\.apk\b|aplikasi\s+undangan|instal\s+aplikasi|unduh\s+file/i.test(teks)) {
     detected.add("G02");
   }
 
-  // G03: Tautan / URL mencurigakan (termasuk shortener, TLD berisiko, & spam Discord/Crypto)
   if (
     /(https?:\/\/|www\.|bit\.ly|tinyurl\.com|s\.id|cutt\.ly|t\.me\/|t\.co\/|linktr\.ee|\.[a-z]{2,4}\/[a-z0-9-_]+|\b[a-z0-9-]+\.(xyz|top|site|online|vip|club|info|link|icu|gift|win|bid|buzz|monster|tk|ml)\b)/i.test(teks) ||
     /\b(discrod|dlscord|stearn|binancce)\b/i.test(teks)
@@ -261,49 +259,42 @@ function ekstrakIndikatorDariTeks(teks) {
     detected.add("G03");
   }
 
-  // G04: Mengatasnamakan instansi resmi / platform besar
   if (
     /\b(bank|bca|bri|bni|mandiri|bsi|cimb|btn|ojk|bi|bank\s+indonesia|pajak|djp|dirjen\s+pajak|polisi|polri|tilang|etle|jne|j&t|jnt|sicepat|anteraja|pos\s+indonesia|ekspedisi|resi|paket|bpjs|komdigi|kemensos|bansos|pln|telkomsel|indosat|xl|discord\s+staff|steam\s+support|binance|elon\s+musk|spacex|tesla)\b/i.test(teks)
   ) {
     detected.add("G04");
   }
 
-  // G05: Meminta data sensitif / OTP / Seed Phrase Wallet
   if (
     /\b(otp|pin|password|kata\s+sandi|sandi|cvv|kredensial|kode\s+verifikasi|kode\s+rahasia|nik|nama\s+ibu\s+kandung|seed\s+phrase|recovery\s+phrase|private\s+key|connect\s+wallet)\b/i.test(teks)
   ) {
     detected.add("G05");
   }
 
-  // G06: Kalimat mendesak / mengancam
   if (
     /\b(blokir|diblokir|permanen|24\s*jam|segera|darurat|terakhir|sanksi|denda|hukum|pidana|penangguhan|nonaktif|dinonaktifkan|kadaluarsa|hangus|peringatan|banned|suspended)\b/i.test(teks)
   ) {
     detected.add("G06");
   }
 
-  // G07: Tawaran hadiah / giveaway / airdrop / lowongan fiktif
   if (
     /\b(selamat|pemenang|undian|hadiah|tunai|jackpot|giveaway|airdrop|free\s+nitro|nitro\s+gratis|claim\s+btc|claim\s+eth|usdt|lowongan|loker|kerja\s+paruh\s+waktu|freelance|komisi|bantuan\s+dana|subsidi|cashback)\b/i.test(teks)
   ) {
     detected.add("G07");
   }
 
-  // G08: Meminta transfer uang / deposit di awal
   if (
     /\b(transfer|biaya\s+admin|administrasi|pajak\s+hadiah|deposit|top\s*up|pembayaran\s+awal|tebus|ongkir|rekening|dana\s+talangan|rp\.?\s?\d+|send\s+eth|send\s+btc)\b/i.test(teks)
   ) {
     detected.add("G08");
   }
 
-  // G09: Scan QRIS / Tautkan Perangkat
   if (
     /\b(qris|qr\s*code|kode\s*qr|scan\s*qr|pindai\s*qr|tautkan\s*perangkat|linked\s*device|ambil\s*alih\s*akun|verifikasi\s*whatsapp|scan\s+discord\s+qr)\b/i.test(teks)
   ) {
     detected.add("G09");
   }
 
-  // G10: Investasi / Pinjol Ilegal / Kripto Bodong
   if (
     /\b(pinjol|pinjaman\s+online|tanpa\s+bi\s+checking|tanpa\s+slik|langsung\s+cair|cepat\s+cair|bunga\s+rendah|investasi|profit\s+tetap|cuan\s+pasti|titip\s+dana|trading\s+pasti\s+untung|crypto\s+multiplier|double\s+your\s+btc|double\s+your\s+eth)\b/i.test(teks)
   ) {
@@ -342,7 +333,7 @@ clearTextBtn.addEventListener("click", () => {
 });
 
 // ============================================================
-// URL RISK INSPECTOR (PEMINDAI TAUTAN AMAN + DISCORD/CRYPTO)
+// 2. URL RISK INSPECTOR (PEMINDAI TAUTAN AMAN + DISCORD/CRYPTO)
 // ============================================================
 
 const urlInspectorInput = document.getElementById("urlInspectorInput");
@@ -367,7 +358,6 @@ function analisisStrukturUrl(rawInput) {
     cleanUrl = "http://" + cleanUrl;
   }
 
-  // ... lanjutkan ke blok try { parsed = new URL(cleanUrl); } seperti sebelumnya
   let parsed;
   try {
     parsed = new URL(cleanUrl);
@@ -384,7 +374,6 @@ function analisisStrukturUrl(rawInput) {
   const flags = [];
   const autoIndicators = new Set();
 
-  // 1. Layanan Pemendek URL
   const shorteners = [
     "bit.ly", "tinyurl.com", "s.id", "cutt.ly", "t.me", "t.co",
     "rebrand.ly", "shorturl.at", "ow.ly", "is.gd", "rb.gy", "linktr.ee"
@@ -394,7 +383,6 @@ function analisisStrukturUrl(rawInput) {
     autoIndicators.add("G03");
   }
 
-  // 2. Ekstensi Domain (TLD) Berisiko Tinggi
   const riskyTlds = [
     ".xyz", ".top", ".site", ".online", ".vip", ".club", ".info",
     ".link", ".icu", ".buzz", ".click", ".gq", ".tk", ".ml", ".gift", ".win", ".bid", ".monster"
@@ -404,7 +392,6 @@ function analisisStrukturUrl(rawInput) {
     autoIndicators.add("G03");
   }
 
-  // 3. Typosquatting & Pencatutan Brand Lokal, Gaming (Discord/Steam), & Crypto
   const officialDomains = [
     "bca.co.id", "klikbca.com", "bri.co.id", "bni.co.id", "bankmandiri.co.id",
     "bankbsi.co.id", "ojk.go.id", "bi.go.id", "pajak.go.id", "jne.co.id",
@@ -429,7 +416,6 @@ function analisisStrukturUrl(rawInput) {
     }
   }
 
-  // 4. Pola URL Spam Crypto / Giveaway / Airdrop / Wallet Drainer Khas Discord
   const cryptoGiveawayPatterns = [
     "airdrop", "giveaway", "free-nitro", "nitro-free", "claim-btc", "claim-eth",
     "elon-musk", "musk-event", "crypto-bonus", "usdt", "web3-claim", "mint-free", "wallet-connect"
@@ -440,40 +426,34 @@ function analisisStrukturUrl(rawInput) {
     autoIndicators.add("G07");
   }
 
-  // 5. Pola URL Pemancing Kredensial / Login / OTP
   if (!isOfficialHost && /(login|verify|verifikasi|otp|pin|update-akun|blokir|wallet|seed)/i.test(fullPath)) {
     flags.push("Tautan non-resmi mengarah ke halaman verifikasi akun, login, atau otorisasi dompet sensitif.");
     autoIndicators.add("G03");
     autoIndicators.add("G05");
   }
 
-  // 6. Pola URL Pinjol Ilegal / Investasi Bodong
   if (!isOfficialHost && /(pinjol|dana-cepat|profit-tetap|investasi-cuan|trading-vip|crypto-multiplier)/i.test(fullPath)) {
     flags.push("Tautan mengarah ke penawaran investasi kripto atau pinjaman cepat tidak resmi.");
     autoIndicators.add("G03");
     autoIndicators.add("G10");
   }
 
-  // 7. Protokol HTTP Tidak Terenkripsi
-  if (parsed.protocol === "http:" && /^http:\/\//i.test(rawInput.trim())) {
+  if (parsed.protocol === "http:" && /^http:\/\//i.test(cleanUrl)) {
     flags.push("Menggunakan protokol HTTP tidak terenkripsi (bukan HTTPS).");
     autoIndicators.add("G03");
   }
 
-  // 8. Alamat IP Langsung
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
     flags.push("Menggunakan alamat IP langsung sebagai pengganti nama domain resmi.");
     autoIndicators.add("G03");
   }
 
-  // 9. Tautan Langsung ke File .APK
   if (fullLower.endsWith(".apk") || fullLower.includes(".apk?")) {
     flags.push("Tautan mengarah langsung ke pengunduhan berkas instalasi Android (.apk).");
     autoIndicators.add("G02");
     autoIndicators.add("G03");
   }
 
-  // 10. Subdomain / Tanda Hubung Berlebihan
   if ((hostname.match(/-/g) || []).length >= 2 || hostname.split(".").length >= 4) {
     flags.push("Struktur subdomain atau tanda hubung (-) berlebihan yang umum dipakai situs tiruan.");
     autoIndicators.add("G03");
@@ -538,7 +518,173 @@ inspectUrlBtn.addEventListener("click", () => {
 });
 
 // ============================================================
-// INTERAKSI FORM, EXPLANATION FACILITY, SHARE WA, PDF & RIWAYAT
+// 3. PHONE NUMBER RISK INSPECTOR (PEMINDAI NOMOR TELEPON)
+// ============================================================
+
+const phoneInspectorInput = document.getElementById("phoneInspectorInput");
+const inspectPhoneBtn = document.getElementById("inspectPhoneBtn");
+const phoneInspectorStatus = document.getElementById("phoneInspectorStatus");
+const phoneInspectorResult = document.getElementById("phoneInspectorResult");
+
+function analisisStrukturNomor(rawPhone) {
+  const trimmed = rawPhone.trim();
+  if (!trimmed) return null;
+
+  // Bersihkan spasi, tanda hubung, dan tanda kurung
+  const cleanDigits = trimmed.replace(/[\s\-().]/g, "");
+
+  if (!/^\+?\d{3,16}$/.test(cleanDigits)) {
+    return {
+      valid: false,
+      message: "Format nomor telepon tidak valid. Masukkan angka nomor telepon (contoh: 08123456789, +62812..., atau 1500888)."
+    };
+  }
+
+  // Database Lokal Call Center Resmi Instansi & Perbankan Indonesia
+  const officialCallCenters = {
+    "1500888": "Halo BCA (Bank Central Asia)",
+    "0211500888": "Halo BCA (Bank Central Asia)",
+    "14017": "Contact BRI (Bank Rakyat Indonesia)",
+    "1500017": "Contact BRI (Bank Rakyat Indonesia)",
+    "14000": "Mandiri Call (Bank Mandiri)",
+    "1500046": "BNI Call (Bank Negara Indonesia)",
+    "14040": "BSI Call (Bank Syariah Indonesia)",
+    "157": "Kontak OJK (Otoritas Jasa Keuangan)",
+    "131": "BICARA Bank Indonesia",
+    "1500200": "Kring Pajak (Direktorat Jenderal Pajak)",
+    "165": "BPJS Kesehatan Care Center",
+    "175": "BPJS Ketenagakerjaan",
+    "110": "Layanan Darurat Kepolisian RI",
+    "112": "Layanan Panggilan Darurat Nasional",
+    "123": "Contact Center PLN",
+    "147": "Telkom / IndiHome Customer Care",
+    "188": "Call Center Telkomsel",
+    "02180661888": "Customer Service JNE Express",
+    "02180661666": "Call Center J&T Express"
+  };
+
+  const normalizedForLookup = cleanDigits.replace(/^\+62/, "0");
+  if (officialCallCenters[cleanDigits] || officialCallCenters[normalizedForLookup]) {
+    const namaInstansi = officialCallCenters[cleanDigits] || officialCallCenters[normalizedForLookup];
+    return {
+      valid: true,
+      isOfficial: true,
+      displayNumber: trimmed,
+      instansi: namaInstansi,
+      flags: [],
+      autoIndicators: []
+    };
+  }
+
+  const flags = [];
+  const autoIndicators = new Set();
+
+  // 1. Cek Nomor Luar Negeri (Bukan 08 / 021 / +62 / 62)
+  const isForeign =
+    (cleanDigits.startsWith("+") && !cleanDigits.startsWith("+62")) ||
+    (!cleanDigits.startsWith("+") && !cleanDigits.startsWith("0") && !cleanDigits.startsWith("62") && cleanDigits.length >= 9);
+
+  if (isForeign) {
+    flags.push("Menggunakan kode negara luar Indonesia (nomor internasional/VoIP). Sangat berisiko jika mengaku dari bank, kurir paket, atau instansi lokal.");
+    autoIndicators.add("G01");
+    autoIndicators.add("G04");
+  }
+
+  // 2. Cek Spoofing / Penyamaran Nomor Call Center Resmi di dalam Nomor HP Pribadi
+  const callCenterSnippets = [
+    { code: "1500888", name: "Halo BCA (1500888)" },
+    { code: "14017", name: "Contact BRI (14017)" },
+    { code: "14000", name: "Mandiri Call (14000)" },
+    { code: "1500046", name: "BNI Call (1500046)" },
+    { code: "1500200", name: "Kring Pajak (1500200)" }
+  ];
+
+  const isLocalMobile = /^(08|\+628|628)\d+$/.test(cleanDigits);
+  if (isLocalMobile) {
+    const spoofed = callCenterSnippets.find((item) => cleanDigits.includes(item.code));
+    if (spoofed) {
+      flags.push(`Indikasi spoofing nomor: menyelipkan angka layanan resmi ${spoofed.name} ke dalam nomor seluler pribadi.`);
+      autoIndicators.add("G01");
+      autoIndicators.add("G04");
+    } else {
+      flags.push("Merupakan nomor seluler pribadi (08xx / +628xx). Instansi resmi, perbankan, maupun pajak TIDAK PERNAH menghubungi nasabah menggunakan nomor HP/WhatsApp pribadi.");
+      autoIndicators.add("G01");
+    }
+  }
+
+  // 3. Cek Nomor Palsu Berawalan 1500 / 140 / 0800 yang Panjangnya Tidak Wajar
+  if (/^(1500|140|0800)\d+$/.test(cleanDigits) && cleanDigits.length > 8) {
+    flags.push("Format nomor menyerupai layanan bebas pulsa/call center tetapi memiliki digit berlebih yang tidak terdaftar resmi.");
+    autoIndicators.add("G01");
+    autoIndicators.add("G04");
+  }
+
+  // Jika lolos semua cek anomali (misal nomor telepon rumah/kantor lokal 021...)
+  if (flags.length === 0) {
+    flags.push("Nomor telepon tetap/lokal umum. Tetap pastikan nomor tercantum pada situs resmi instansi sebelum memberikan data sensitif.");
+    autoIndicators.add("G01");
+  }
+
+  return {
+    valid: true,
+    isOfficial: false,
+    displayNumber: trimmed,
+    flags,
+    autoIndicators: Array.from(autoIndicators)
+  };
+}
+
+if (inspectPhoneBtn) {
+  inspectPhoneBtn.addEventListener("click", () => {
+    const phoneVal = phoneInspectorInput.value.trim();
+    if (!phoneVal) {
+      phoneInspectorStatus.textContent = "Masukkan nomor terlebih dahulu.";
+      phoneInspectorStatus.classList.remove("found");
+      phoneInspectorInput.focus();
+      return;
+    }
+
+    const hasilNomor = analisisStrukturNomor(phoneVal);
+    phoneInspectorResult.classList.remove("hidden", "danger", "warning", "safe");
+
+    if (!hasilNomor.valid) {
+      phoneInspectorResult.classList.add("warning");
+      phoneInspectorResult.innerHTML = `<strong>Perhatian:</strong> ${hasilNomor.message}`;
+      return;
+    }
+
+    if (hasilNomor.isOfficial) {
+      phoneInspectorResult.classList.add("safe");
+      phoneInspectorResult.innerHTML = `
+        <strong>Nomor Layanan Resmi Terverifikasi (<code>${hasilNomor.displayNumber}</code>):</strong>
+        Cocok dengan kontak resmi <strong>${hasilNomor.instansi}</strong>. <em>(Catatan: Waspadai jika Anda menerima panggilan masuk dengan tampilan nomor ini karena pelaku kejahatan kadang memalsukan Caller ID; tutup telepon dan hubungi ulang secara manual).</em>
+      `;
+      phoneInspectorStatus.textContent = "Nomor resmi teridentifikasi";
+      phoneInspectorStatus.classList.add("found");
+    } else {
+      const hasHighRisk = hasilNomor.autoIndicators.includes("G04");
+      phoneInspectorResult.classList.add(hasHighRisk ? "danger" : "warning");
+      phoneInspectorResult.innerHTML = `
+        <strong>Hasil Analisis Nomor (<code>${hasilNomor.displayNumber}</code>):</strong>
+        <ul>${hasilNomor.flags.map((f) => `<li>${f}</li>`).join("")}</ul>
+        <div style="margin-top: 6px; font-size: 0.85rem;">
+          Cek riwayat laporan penipuan nomor ini di kanal resmi Komdigi:
+          <a href="https://aduannomor.id" target="_blank" rel="noopener noreferrer" style="font-weight: 600; text-decoration: underline;">AduanNomor.id</a>
+        </div>
+      `;
+      phoneInspectorStatus.textContent = `Nomor dianalisis (${hasilNomor.autoIndicators.join(", ")} dicentang)`;
+      phoneInspectorStatus.classList.add("found");
+
+      checkboxes.forEach((cb) => {
+        if (hasilNomor.autoIndicators.includes(cb.value)) cb.checked = true;
+      });
+      updateCounter();
+    }
+  });
+}
+
+// ============================================================
+// 4. INTERAKSI FORM, EXPLANATION FACILITY, SHARE WA, PDF & RIWAYAT
 // ============================================================
 
 const form = document.getElementById("expertForm");
@@ -560,7 +706,6 @@ function updateCounter() {
 
 checkboxes.forEach((cb) => cb.addEventListener("change", updateCounter));
 
-// Tombol Preset Demo
 document.querySelectorAll(".preset-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.dataset.preset;
@@ -573,7 +718,6 @@ document.querySelectorAll(".preset-btn").forEach((btn) => {
   });
 });
 
-// Submit Form Analisis
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const faktaTerpilih = Array.from(document.querySelectorAll('input[name="gejala"]:checked')).map((el) => el.value);
@@ -660,7 +804,6 @@ form.addEventListener("submit", (e) => {
   renderHistory();
 });
 
-// Toggle Tampilkan Semua Aturan di Explanation Facility
 document.getElementById("toggleRuleLogBtn").addEventListener("click", (e) => {
   const btn = e.currentTarget;
   const unfiredItems = document.querySelectorAll(".rule-eval-item.unfired");
@@ -701,7 +844,7 @@ clearHistoryBtn.addEventListener("click", () => {
   renderHistory();
 });
 
-// Reset Form
+// Reset Form (termasuk reset Pemindai Nomor Telepon)
 resetBtn.addEventListener("click", () => {
   form.reset();
   rawMessageInput.value = "";
@@ -712,11 +855,19 @@ resetBtn.addEventListener("click", () => {
   urlInspectorStatus.textContent = "Siap memeriksa tautan";
   urlInspectorStatus.classList.remove("found");
   urlInspectorResult.classList.add("hidden");
+
+  if (phoneInspectorInput) {
+    phoneInspectorInput.value = "";
+    phoneInspectorStatus.textContent = "Siap memeriksa nomor";
+    phoneInspectorStatus.classList.remove("found");
+    phoneInspectorResult.classList.add("hidden");
+  }
+
   updateCounter();
   resultBox.classList.add("hidden");
 });
 
-// Bagikan Kartu Peringatan Siap Kirim ke WhatsApp
+// Bagikan Kartu Peringatan Siap Kirim ke WhatsApp (CekAman ID)
 const shareWaBtn = document.getElementById("shareWaBtn");
 const shareWaText = document.getElementById("shareWaText");
 
@@ -763,7 +914,7 @@ copyResultBtn.addEventListener("click", () => {
   const sol = document.getElementById("modusSolution").textContent;
   const facts = document.getElementById("traceFacts").textContent;
 
-  const teksSalin = `[Hasil Analisis CekAman.id]\nDiagnosa: ${title}\nIndikator: ${facts}\nKeterangan: ${desc}\nSaran Tindakan: ${sol}`;
+  const teksSalin = `[Hasil Analisis CekAman ID]\nDiagnosa: ${title}\nIndikator: ${facts}\nKeterangan: ${desc}\nSaran Tindakan: ${sol}`;
 
   navigator.clipboard.writeText(teksSalin).then(() => {
     copyBtnText.textContent = "Tersalin!";

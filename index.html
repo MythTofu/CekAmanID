@@ -151,6 +151,26 @@
           <div id="urlInspectorResult" class="url-result hidden"></div>
         </div>
 
+        <!-- Phone Number Risk Inspector (Pemindai Nomor Telepon / Pengirim) -->
+        <div class="url-inspector-box">
+          <div class="scanner-head">
+            <label for="phoneInspectorInput" class="scanner-label">Pemindai Nomor Telepon / Pengirim (Cek Format &amp; Spoofing)</label>
+            <span class="scanner-status" id="phoneInspectorStatus">Siap memeriksa nomor</span>
+          </div>
+          <div class="url-input-row">
+            <input
+              type="text"
+              id="phoneInspectorInput"
+              class="url-input"
+              placeholder="Tempel nomor pengirim di sini (contoh: 08111500888, +14155550199, atau 1500888)..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="inspectPhoneBtn" class="btn-scanner-run">Periksa Nomor</button>
+          </div>
+          <div id="phoneInspectorResult" class="url-result hidden"></div>
+        </div>
+
         <!-- Preset Simulasi Demo -->
         <div class="preset-bar">
           <span class="preset-label">Contoh kasus cepat:</span>
