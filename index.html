@@ -15,7 +15,7 @@
   <!-- Navbar -->
   <nav class="navbar no-print">
     <div class="nav-container">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="4" y="6.5" width="17" height="8" rx="4" fill="#0f172a"/>
           <circle cx="25.5" cy="10.5" r="3.5" fill="#0f172a" fill-opacity="0.22"/>
@@ -32,7 +32,7 @@
       <div class="nav-links" id="navLinks">
         <a href="#cara-kerja">Alur Kerja</a>
         <a href="#konsultasi">Deteksi Pesan</a>
-        <a href="#basis-pengetahuan">Basis Pengetahuan</a>
+        <a href="basis-pengetahuan.html">Basis Pengetahuan</a>
         <a href="#pusat-bantuan">Pusat Bantuan</a>
         <a href="#faq">FAQ</a>
         <a href="#tentang">Tentang</a>
@@ -40,30 +40,28 @@
     </div>
   </nav>
 
-  <!-- Hero Section (Centered Clean Editorial) -->
+  <!-- Hero Section -->
   <header class="hero no-print">
     <div class="container hero-centered">
-      <p class="hero-eyebrow">Sistem Pakar | Forward Chaining</p>
       <h1>Verifikasi pesan mencurigakan sebelum mengeklik tautan.</h1>
       <p class="hero-subtitle">
-        Alat bantu deteksi mandiri untuk mengenali pola <em>phishing</em>, berkas aplikasi berbahaya (<em>.apk</em>), dan rekayasa sosial berdasarkan ciri fisik pesan yang masuk ke ponsel Anda.
+        Alat bantu deteksi mandiri untuk mengenali pola phishing, berkas aplikasi berbahaya (.apk), dan rekayasa sosial berdasarkan ciri fisik pesan yang masuk ke ponsel Anda.
       </p>
       <div class="hero-cta">
         <a href="#konsultasi" class="btn-hero-primary">Periksa Pesan Sekarang</a>
-        <a href="#basis-pengetahuan" class="btn-hero-secondary">Lihat Kaidah Aturan</a>
       </div>
 
       <div class="hero-metrics">
         <div class="metric">
-          <span class="metric-val">10</span>
+          <span class="metric-val">12</span>
           <span class="metric-lbl">Indikator Ciri</span>
         </div>
         <div class="metric">
-          <span class="metric-val">13</span>
+          <span class="metric-val">16</span>
           <span class="metric-lbl">Kaidah Produksi</span>
         </div>
         <div class="metric">
-          <span class="metric-val">6</span>
+          <span class="metric-val">8</span>
           <span class="metric-lbl">Kategori Modus</span>
         </div>
       </div>
@@ -75,23 +73,23 @@
     <section id="cara-kerja" class="section-block no-print">
       <div class="section-heading-left">
         <h2>Alur Penalaran Sistem</h2>
-        <p>Bekerja secara runut maju (<em>data-driven</em>) dari fakta lapangan menuju kesimpulan diagnosa.</p>
+        <p>Bekerja secara runut maju dari fakta lapangan menuju kesimpulan diagnosa.</p>
       </div>
       <div class="steps-editorial">
         <div class="step-col">
           <span class="step-number">01</span>
           <h3>Inisialisasi Fakta</h3>
-          <p>Tempel teks pesan atau tautan untuk ekstraksi otomatis, atau centang ciri fisik pesan secara manual ke dalam <em>Working Memory</em>.</p>
+          <p>Tempel teks pesan, tautan URL, atau nomor pengirim untuk pemindaian otomatis, atau centang ciri fisik pesan secara manual.</p>
         </div>
         <div class="step-col">
           <span class="step-number">02</span>
           <h3>Evaluasi Aturan</h3>
-          <p>Mesin inferensi mencocokkan kombinasi fakta dengan 13 kaidah produksi (<code>R1–R13</code>) secara berurutan.</p>
+          <p>Mesin inferensi mencocokkan kombinasi fakta dengan basis aturan pakar secara berurutan di balik layar.</p>
         </div>
         <div class="step-col">
           <span class="step-number">03</span>
           <h3>Diagnosa &amp; Mitigasi</h3>
-          <p>Menampilkan jenis modus penipuan, jejak alasan aturan (<em>Explanation Facility</em>), kartu peringatan WA, serta laporan cetak PDF.</p>
+          <p>Menampilkan jenis modus penipuan, alasan kesimpulan, kartu peringatan WhatsApp, serta laporan cetak PDF.</p>
         </div>
       </div>
     </section>
@@ -102,27 +100,26 @@
         <div class="card-top">
           <div>
             <h2>Konsultasi Deteksi Dini Pesan</h2>
-            <p class="card-sub">Tempel isi pesan atau tautan untuk pemindaian ciri otomatis, atau centang indikator di bawah secara manual.</p>
+            <p class="card-sub">Tempel isi pesan, tautan, atau nomor pengirim untuk pemindaian otomatis, atau centang indikator di bawah secara manual.</p>
           </div>
           <span class="counter-pill" id="selectedCounter">0 indikator dipilih</span>
         </div>
 
-        <!-- Smart Text Scanner (Ekstraksi Fakta Otomatis + Auto-Grow) -->
+        <!-- 1. Smart Text Scanner -->
         <div class="scanner-box">
           <div class="scanner-head">
-            <label for="rawMessageInput" class="scanner-label">Pemindai Teks Pesan Otomatis (Opsional | 100% Lokal di Browser)</label>
-            <span class="scanner-status" id="scannerStatus">Menunggu teks pesan...</span>
+            <label for="rawMessageInput" class="scanner-label">Pemindai Teks Pesan Otomatis</label>
           </div>
           <textarea
             id="rawMessageInput"
             class="scanner-textarea"
-            rows="3"
-            placeholder="Tempel isi SMS atau WhatsApp mencurigakan di sini (contoh: Dana tunai cair langsung tanpa BI Checking, scan kode QRIS berikut untuk klaim saldo)..."
+            rows="2"
+            placeholder="Tempel isi SMS, WhatsApp, atau DM mencurigakan di sini (contoh: Paket JNE Anda tertahan di gudang karena alamat tidak lengkap, perbarui data di link berikut)"
           ></textarea>
           <div class="scanner-actions">
             <label class="unknown-sender-toggle">
               <input type="checkbox" id="assumeUnknownSender" checked />
-              <span>Anggap pengirim nomor asing (<code>G01</code>)</span>
+              <span>Anggap pengirim nomor asing</span>
             </label>
             <div class="scanner-btns">
               <button type="button" id="clearTextBtn" class="btn-scanner-clear">Hapus Teks</button>
@@ -131,18 +128,17 @@
           </div>
         </div>
 
-        <!-- URL Risk Inspector (Pemindai Tautan Aman Tanpa Membuka Link) -->
+        <!-- 2. URL Risk Inspector -->
         <div class="url-inspector-box">
           <div class="scanner-head">
-            <label for="urlInspectorInput" class="scanner-label">Pemindai Tautan / URL (Cek Struktur Domain Tanpa Membuka Link)</label>
-            <span class="scanner-status" id="urlInspectorStatus">Siap memeriksa tautan</span>
+            <label for="urlInspectorInput" class="scanner-label">Pemindai Tautan / URL</label>
           </div>
           <div class="url-input-row">
             <input
               type="text"
               id="urlInspectorInput"
               class="url-input"
-              placeholder="Tempel tautan mencurigakan di sini (contoh: http://bca-verifikasi-akun.xyz/login)..."
+              placeholder="Tempel tautan mencurigakan di sini (contoh: http://bca-verifikasi-akun.xyz/login)"
               autocomplete="off"
               spellcheck="false"
             />
@@ -151,18 +147,17 @@
           <div id="urlInspectorResult" class="url-result hidden"></div>
         </div>
 
-        <!-- Phone Number Risk Inspector (Pemindai Nomor Telepon / Pengirim) -->
+        <!-- 3. Phone Number Risk Inspector -->
         <div class="url-inspector-box">
           <div class="scanner-head">
-            <label for="phoneInspectorInput" class="scanner-label">Pemindai Nomor Telepon / Pengirim (Cek Format &amp; Spoofing)</label>
-            <span class="scanner-status" id="phoneInspectorStatus">Siap memeriksa nomor</span>
+            <label for="phoneInspectorInput" class="scanner-label">Pemindai Nomor Telepon / Pengirim</label>
           </div>
           <div class="url-input-row">
             <input
               type="text"
               id="phoneInspectorInput"
               class="url-input"
-              placeholder="Tempel nomor pengirim di sini (contoh: 08111500888, +14155550199, atau 1500888)..."
+              placeholder="Tempel nomor pengirim di sini (contoh: 08111500888)"
               autocomplete="off"
               spellcheck="false"
             />
@@ -177,7 +172,7 @@
           <button type="button" class="preset-btn" data-preset="phishing">Phishing Bank</button>
           <button type="button" class="preset-btn" data-preset="apk">Undangan .APK</button>
           <button type="button" class="preset-btn" data-preset="scam">Hadiah Fiktif</button>
-          <button type="button" class="preset-btn" data-preset="quishing">QRIS / Pinjol Ilegal</button>
+          <button type="button" class="preset-btn" data-preset="paket">Paket Tertahan</button>
         </div>
 
         <form id="expertForm">
@@ -187,7 +182,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Pengirim Tidak Dikenal</strong>
-                  <span class="code-subtle">G01</span>
                 </div>
                 <span>Pesan dikirim dari nomor asing atau akun pribadi (bukan akun bisnis resmi bercentang).</span>
               </div>
@@ -198,9 +192,8 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Lampiran Berkas .apk</strong>
-                  <span class="code-subtle">G02</span>
                 </div>
-                <span>Terdapat file aplikasi berekstensi <code>.apk</code> (undangan nikah, resi paket, atau surat tilang).</span>
+                <span>Terdapat file aplikasi berekstensi .apk (undangan nikah, resi paket, atau surat tilang).</span>
               </div>
             </label>
 
@@ -209,9 +202,8 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Tautan (Link) Mencurigakan</strong>
-                  <span class="code-subtle">G03</span>
                 </div>
-                <span>Terdapat link dengan domain tidak resmi (seperti <code>.xyz</code>, <code>.top</code>, pemendek URL, atau salah eja).</span>
+                <span>Terdapat link dengan domain tidak resmi (seperti .xyz, .top, pemendek URL, atau salah eja).</span>
               </div>
             </label>
 
@@ -220,7 +212,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Mengatasnamakan Instansi Resmi</strong>
-                  <span class="code-subtle">G04</span>
                 </div>
                 <span>Mengaku dari pihak Bank, Jasa Ekspedisi, Ditjen Pajak, atau Kepolisian.</span>
               </div>
@@ -231,7 +222,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Meminta Data Sensitif / OTP</strong>
-                  <span class="code-subtle">G05</span>
                 </div>
                 <span>Meminta Anda mengisi PIN, Password, nomor CVV kartu, atau kode OTP.</span>
               </div>
@@ -242,9 +232,8 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Kalimat Mendesak atau Mengancam</strong>
-                  <span class="code-subtle">G06</span>
                 </div>
-                <span>Menggunakan nada intimidasi (contoh: <em>"Akun akan diblokir permanen dalam 24 jam"</em>).</span>
+                <span>Menggunakan nada intimidasi (contoh: "Akun akan diblokir permanen dalam 24 jam").</span>
               </div>
             </label>
 
@@ -253,7 +242,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Tawaran Hadiah / Lowongan Fiktif</strong>
-                  <span class="code-subtle">G07</span>
                 </div>
                 <span>Menawarkan undian berhadiah, dana bantuan, atau kerja paruh waktu dengan imbalan tidak wajar.</span>
               </div>
@@ -264,7 +252,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Meminta Transfer Uang di Awal</strong>
-                  <span class="code-subtle">G08</span>
                 </div>
                 <span>Meminta pembayaran biaya administrasi, pajak hadiah, atau deposit tugas terlebih dahulu.</span>
               </div>
@@ -275,7 +262,6 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Scan QRIS / Tautkan Perangkat</strong>
-                  <span class="code-subtle">G09</span>
                 </div>
                 <span>Meminta memindai kode QRIS untuk menerima dana atau menautkan perangkat WhatsApp/Telegram.</span>
               </div>
@@ -286,9 +272,28 @@
               <div class="check-text">
                 <div class="check-title-row">
                   <strong>Investasi / Pinjol Ilegal</strong>
-                  <span class="code-subtle">G10</span>
                 </div>
                 <span>Menawarkan profit investasi tetap tinggi atau pinjaman cepat cair tanpa syarat/izin resmi OJK.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" name="gejala" value="G11" />
+              <div class="check-text">
+                <div class="check-title-row">
+                  <strong>Mengaku Kerabat / Kenalan Darurat</strong>
+                </div>
+                <span>Mengaku keluarga, teman, atau atasan yang ganti nomor dan minta transfer mendesak.</span>
+              </div>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox" name="gejala" value="G12" />
+              <div class="check-text">
+                <div class="check-title-row">
+                  <strong>Info Paket Tertahan / Tagihan Fiktif</strong>
+                </div>
+                <span>Mengklaim ada paket gagal kirim di kurir/bea cukai atau tunggakan tagihan listrik/pajak.</span>
               </div>
             </label>
           </div>
@@ -309,13 +314,12 @@
         </div>
       </div>
 
-      <!-- Kotak Hasil Diagnosa (Dengan Explanation Facility, Share WA & Cetak PDF) -->
+      <!-- Kotak Hasil Diagnosa -->
       <section id="resultBox" class="result-card hidden" aria-live="polite">
-        <!-- Kop Laporan Khusus Saat Dicetak (Print-to-PDF) -->
         <div class="print-only-header">
           <div>
-            <strong>CekAman.id | Laporan Hasil Verifikasi Sistem Pakar</strong>
-            <p>Metode Penalaran: Forward Chaining (Basis Pengetahuan R1–R13)</p>
+            <strong>CekAman.id | Laporan Hasil Verifikasi Pesan</strong>
+            <p>Metode Penalaran: Forward Chaining</p>
           </div>
           <span id="printTimestamp">Waktu Pemeriksaan: -</span>
         </div>
@@ -326,178 +330,62 @@
             <h2 id="modusTitle">Hasil Diagnosa</h2>
           </div>
           <div class="result-action-btns no-print">
-            <!-- Bagikan Peringatan ke WhatsApp -->
-            <button type="button" id="shareWaBtn" class="btn-copy btn-wa" title="Bagikan peringatan ke grup WhatsApp keluarga atau teman">
+            <button type="button" id="shareWaBtn" class="btn-copy btn-wa" title="Bagikan peringatan ke WhatsApp">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span id="shareWaText">Bagikan ke WA</span>
             </button>
             <button type="button" id="copyResultBtn" class="btn-copy" title="Salin ringkasan hasil">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copyBtnText">Salin Hasil</span>
+              <span id="copyBtnText">Salin</span>
             </button>
             <button type="button" id="printResultBtn" class="btn-copy btn-print" title="Cetak atau simpan hasil sebagai PDF">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span>Cetak PDF</span>
+              <span>PDF</span>
             </button>
           </div>
         </div>
 
         <p id="modusDesc" class="result-desc"></p>
 
-        <!-- Diagram Alur Jejak Inferensi Visual -->
-        <div class="inference-flow-box">
-          <span class="flow-caption">Alur Penalaran Forward Chaining:</span>
-          <div class="inference-flow-chain" id="inferenceFlowChain"></div>
-        </div>
-
         <div class="result-details-grid">
           <div class="solution-box">
-            <h3>Tindakan Pencegahan / Solusi</h3>
+            <h3>Langkah Pencegahan</h3>
             <p id="modusSolution"></p>
           </div>
 
           <div class="trace-box">
-            <h3>Fakta Working Memory &amp; Aturan Aktif</h3>
-            <p><strong>Fakta Terdeteksi:</strong><br /><span id="traceFacts"></span></p>
-            <p style="margin-top: 8px;"><strong>Kaidah Terpicu (Fired):</strong><br /><span id="traceRules"></span></p>
+            <h3>Ciri yang Terdeteksi</h3>
+            <ul id="traceFactsList" class="detected-facts-list"></ul>
           </div>
         </div>
 
-        <!-- Explanation Facility (Rincian Evaluasi Seluruh Aturan R1-R13) -->
+        <!-- Alasan Kesimpulan -->
         <div class="explanation-box">
           <div class="explanation-head">
-            <h3>Explanation Facility | Log Evaluasi Kaidah Produksi (R1–R13)</h3>
-            <button type="button" id="toggleRuleLogBtn" class="btn-toggle-log no-print" aria-expanded="false">Tampilkan Semua Aturan</button>
+            <h3>Alasan Kesimpulan</h3>
           </div>
-          <p class="explanation-sub">Menjelaskan alasan mengapa kaidah tertentu aktif atau tidak terpenuhi berdasarkan fakta di <em>Working Memory</em>.</p>
-          <ul id="ruleEvaluationList" class="rule-eval-list"></ul>
+          <p id="humanExplanationText" class="human-explanation-text"></p>
         </div>
       </section>
-    </section>
 
-    <!-- Section: Basis Pengetahuan (Kamus Variabel + Production Rules) -->
-    <section id="basis-pengetahuan" class="section-block no-print">
-      <div class="section-heading-left">
-        <h2>Basis Pengetahuan (Knowledge Base)</h2>
-        <p>Referensi variabel fakta (<code>G</code>), kesimpulan modus (<code>M</code>), dan 13 kaidah logika (<code>R</code>) yang digunakan mesin inferensi.</p>
-      </div>
-
-      <!-- Kamus Kode Variabel G & M -->
-      <div class="kb-dictionary">
-        <div class="kb-col">
-          <div class="kb-col-head">
-            <span class="kb-tag">G01–G10</span>
-            <h3>Variabel Gejala / Indikator Fakta</h3>
-          </div>
-          <ul class="kb-list">
-            <li><code>G01</code> <span>Pengirim tidak dikenal / nomor asing</span></li>
-            <li><code>G02</code> <span>Terdapat lampiran berkas <code>.apk</code></span></li>
-            <li><code>G03</code> <span>Memuat tautan (link) mencurigakan</span></li>
-            <li><code>G04</code> <span>Mengatasnamakan instansi resmi</span></li>
-            <li><code>G05</code> <span>Meminta data sensitif (PIN / OTP / CVV)</span></li>
-            <li><code>G06</code> <span>Menggunakan kalimat mendesak / mengancam</span></li>
-            <li><code>G07</code> <span>Tawaran hadiah atau lowongan fiktif</span></li>
-            <li><code>G08</code> <span>Meminta transfer uang / deposit di awal</span></li>
-            <li><code>G09</code> <span>Meminta scan QRIS atau tautkan perangkat akun</span></li>
-            <li><code>G10</code> <span>Penawaran investasi bodong / pinjol ilegal</span></li>
-          </ul>
+      <!-- Banner Penunjuk Halaman Basis Pengetahuan -->
+      <div class="kb-redirect-banner no-print">
+        <div class="kb-redirect-text">
+          <h3>Kenali Ciri &amp; Modus Penipuan</h3>
+          <p>Lihat daftar lengkap 12 indikator gejala dan 8 kategori modus yang menjadi acuan analisis sistem.</p>
         </div>
-
-        <div class="kb-col">
-          <div class="kb-col-head">
-            <span class="kb-tag">M01–M06</span>
-            <h3>Variabel Modus / Hasil Diagnosa</h3>
-          </div>
-          <ul class="kb-list">
-            <li><code>M01</code> <span><strong>Malware Sniffing</strong> via berkas APK berbahaya</span></li>
-            <li><code>M02</code> <span><strong>Phishing Website</strong> pencurian kredensial</span></li>
-            <li><code>M03</code> <span><strong>Social Engineering</strong> (manipulasi psikologis)</span></li>
-            <li><code>M04</code> <span><strong>Scamming</strong> hadiah / lowongan kerja fiktif</span></li>
-            <li><code>M05</code> <span><strong>Pesan Aman</strong> / tidak terindikasi modus berbahaya</span></li>
-            <li><code>M06</code> <span><strong>Quishing &amp; Investasi / Pinjol Ilegal</strong></span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="kb-subhead">
-        <span class="kb-tag">R1–R13</span>
-        <h3>Kaidah Produksi (Production Rules)</h3>
-      </div>
-
-      <div class="rules-list-clean">
-        <div class="rule-row">
-          <span class="rule-id">R1</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G02 <code>THEN</code> <strong>M01</strong></div>
-          <div class="rule-desc">Malware Sniffing via APK Berbahaya</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R2</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G03 AND G05 <code>THEN</code> <strong>M02</strong></div>
-          <div class="rule-desc">Phishing Website Pencurian Kredensial</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R3</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G04 AND G06 AND G03 <code>THEN</code> <strong>M02</strong></div>
-          <div class="rule-desc">Phishing Website Berkedok Instansi</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R4</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G04 AND G06 AND NOT G02 AND NOT G03 <code>THEN</code> <strong>M03</strong></div>
-          <div class="rule-desc">Social Engineering (Rekayasa Sosial)</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R5</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G07 AND G08 <code>THEN</code> <strong>M04</strong></div>
-          <div class="rule-desc">Scamming Hadiah / Lowongan Fiktif</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R6</span>
-          <div class="rule-logic"><code>IF</code> NOT G02 AND NOT G03 AND NOT G05 AND NOT G08 AND NOT G09 AND NOT G10 <code>THEN</code> <strong>M05</strong></div>
-          <div class="rule-desc">Pesan Aman / Tidak Terindikasi</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R7</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G02 AND G04 <code>THEN</code> <strong>M01</strong></div>
-          <div class="rule-desc">Malware APK Berkedok Resi / Instansi</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R8</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G03 AND G04 AND G05 <code>THEN</code> <strong>M02</strong></div>
-          <div class="rule-desc">Phishing OTP Berkedok Layanan Resmi</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R9</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G04 AND G06 AND G08 AND NOT G02 AND NOT G03 <code>THEN</code> <strong>M03</strong></div>
-          <div class="rule-desc">Social Engineering Pemerasan / Darurat</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R10</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G03 AND G07 <code>THEN</code> <strong>M04</strong></div>
-          <div class="rule-desc">Scamming Hadiah / Bansos via Tautan</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R11</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G09 <code>THEN</code> <strong>M06</strong></div>
-          <div class="rule-desc">Quishing QRIS / Pengambilalihan Akun</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R12</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G10 AND G08 <code>THEN</code> <strong>M06</strong></div>
-          <div class="rule-desc">Investasi Bodong / Pinjol Ilegal Berbasis Deposit</div>
-        </div>
-        <div class="rule-row">
-          <span class="rule-id">R13</span>
-          <div class="rule-logic"><code>IF</code> G01 AND G03 AND G10 <code>THEN</code> <strong>M06</strong></div>
-          <div class="rule-desc">Tautan Pinjol Ilegal / Investasi Fiktif</div>
-        </div>
+        <a href="basis-pengetahuan.html" class="btn-kb-redirect">
+          <span>Buka Basis Pengetahuan</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- Section: Pusat Bantuan & Pelaporan (3-Column Card Grid) -->
+    <!-- Section: Pusat Bantuan & Pelaporan -->
     <section id="pusat-bantuan" class="section-block no-print">
       <div class="section-heading-left">
         <h2>Pusat Bantuan &amp; Pelaporan</h2>
-        <p>Sudah terlanjur mengeklik tautan, menginstal <code>.apk</code>, atau mentransfer dana? Segera laporkan melalui kanal resmi berikut.</p>
+        <p>Sudah terlanjur mengeklik tautan, menginstal .apk, atau mentransfer dana? Segera laporkan melalui kanal resmi berikut.</p>
       </div>
       <div class="channels-grid">
         <a href="https://cekrekening.id" target="_blank" rel="noopener noreferrer" class="channel-card">
@@ -524,7 +412,7 @@
             <svg class="ext-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
           </div>
           <h3>Indonesia Anti-Scam Centre</h3>
-          <p>Layanan penanganan darurat perbankan jika terlanjur menginstal berkas <code>.apk</code>, memindai QRIS palsu, atau memberikan kode OTP.</p>
+          <p>Layanan penanganan darurat perbankan jika terlanjur menginstal berkas .apk, memindai QRIS palsu, atau memberikan kode OTP.</p>
         </a>
       </div>
     </section>
@@ -543,7 +431,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Tidak sama sekali. Seluruh proses pemindaian teks, inspeksi struktur URL, dan inferensi <em>Forward Chaining</em> berjalan 100% secara lokal di peramban (<em>browser</em>) perangkat Anda tanpa mengirim data ke server eksternal.</p>
+            <p>Tidak sama sekali. Seluruh proses pemindaian teks, inspeksi struktur URL dan nomor telepon, dan inferensi Forward Chaining berjalan 100% secara lokal di peramban (browser) perangkat Anda tanpa mengirim data ke server eksternal.</p>
           </div>
         </div>
 
@@ -553,33 +441,33 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Segera aktifkan <strong>Mode Pesawat (Airplane Mode)</strong> untuk memutus koneksi internet pelaku, hapus (<em>uninstall</em>) aplikasi mencurigakan tersebut melalui menu Pengaturan HP, hubungi pihak bank untuk memblokir sementara akses mobile banking, lalu ganti seluruh PIN dan kata sandi akun penting dari perangkat lain yang aman.</p>
+            <p>Segera aktifkan Mode Pesawat (Airplane Mode) untuk memutus koneksi internet pelaku, hapus (uninstall) aplikasi mencurigakan tersebut melalui menu Pengaturan HP, hubungi pihak bank untuk memblokir sementara akses mobile banking, lalu ganti seluruh PIN dan kata sandi akun penting dari perangkat lain yang aman.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>Mengapa hasil diagnosa terkadang muncul "Indikasi Mencurigakan Parsial"?</span>
+            <span>Mengapa hasil diagnosa terkadang muncul "Terdapat Ciri Mencurigakan"?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Status tersebut muncul apabila kombinasi indikator yang dipilih mengandung elemen berisiko (seperti tautan atau permintaan data), namun belum membentuk pola aturan lengkap (<code>R1–R13</code>). Sistem tetap memberikan peringatan dini agar Anda melakukan verifikasi sebelum bertindak.</p>
+            <p>Status tersebut muncul apabila kombinasi indikator yang dipilih mengandung elemen berisiko (seperti tautan atau permintaan data), namun belum membentuk pola aturan lengkap. Sistem tetap memberikan peringatan dini agar Anda melakukan verifikasi sebelum bertindak.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-question" aria-expanded="false">
-            <span>Apa itu Quishing QRIS (M06) dan bagaimana cara mencegahnya?</span>
+            <span>Apa itu Quishing QRIS dan bagaimana cara mencegahnya?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p><strong>Quishing (QR Code Phishing)</strong> adalah modus penipuan dengan mengirimkan kode QRIS palsu yang diklaim sebagai bukti penerimaan hadiah atau pengembalian dana (<em>refund</em>). Memindai QRIS hanya berfungsi untuk <strong>mengirim/membayar uang</strong>, tidak pernah untuk menerima transfer masuk.</p>
+            <p>Quishing (QR Code Phishing) adalah modus penipuan dengan mengirimkan kode QRIS palsu yang diklaim sebagai bukti penerimaan hadiah atau pengembalian dana (refund). Memindai QRIS hanya berfungsi untuk mengirim atau membayar uang, tidak pernah untuk menerima transfer masuk.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section: Tentang Sistem (2-Column Card Grid) -->
+    <!-- Section: Tentang Sistem -->
     <section id="tentang" class="section-block no-print">
       <div class="section-heading-left">
         <h2>Tentang CekAman.id</h2>
@@ -590,14 +478,14 @@
         <div class="about-card">
           <h3>Deteksi Mandiri Berbasis Kaidah Pakar</h3>
           <p>
-            <strong>CekAman.id</strong> dikembangkan sebagai alat bantu literasi keamanan digital untuk memetakan pola penipuan siber berbasis pesan singkat. Melalui penalaran runut maju (<em>Forward Chaining</em>), setiap ciri fisik pesan dievaluasi secara transparan guna membantu pengguna mengambil keputusan cepat sebelum berinteraksi dengan tautan atau berkas asing.
+            CekAman.id dikembangkan sebagai alat bantu literasi keamanan digital untuk memetakan pola penipuan siber berbasis pesan singkat. Melalui penalaran runut maju (Forward Chaining), setiap ciri fisik pesan dievaluasi secara transparan guna membantu pengguna mengambil keputusan cepat sebelum berinteraksi dengan tautan atau berkas asing.
           </p>
         </div>
 
         <div class="about-card">
           <h3>Pemrosesan Lokal &amp; Batasan Sistem</h3>
           <p>
-            Seluruh proses analisis bekerja sepenuhnya di sisi perangkat pengguna (<em>client-side</em>) tanpa pencatatan log ke server eksternal. Hasil diagnosa yang ditampilkan berfungsi sebagai peringatan dini dan panduan mitigasi awal | bukan pengganti pelaporan resmi kepada pihak perbankan, penyedia layanan telekomunikasi, maupun aparat penegak hukum.
+            Seluruh proses analisis bekerja sepenuhnya di sisi perangkat pengguna (client-side) tanpa pencatatan log ke server eksternal. Hasil diagnosa yang ditampilkan berfungsi sebagai peringatan dini dan panduan mitigasi awal-bukan pengganti pelaporan resmi kepada pihak perbankan, penyedia layanan telekomunikasi, maupun aparat penegak hukum.
           </p>
         </div>
       </div>
