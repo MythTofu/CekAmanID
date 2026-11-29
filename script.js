@@ -27,7 +27,7 @@ const hasilPengetahuan = {
     level: "danger",
     badge: "RISIKO TINGGI | M02",
     title: "Phishing Website (Pencurian Kredensial)",
-    desc: "Pesan mengarahkan Anda ke situs palsu menyerupai halaman login resmi bank atau instansi untuk mencuri PIN, kata sandi, dan kode OTP Anda.",
+    desc: "Pesan mengarahkan Anda ke situs palsu menyerupai halaman login resmi bank, platform digital, atau dompet kripto untuk mencuri PIN, kata sandi, seed phrase, dan kode OTP Anda.",
     solution: "Jangan mengeklik tautan apa pun di dalam pesan. Selalu periksa informasi akun hanya melalui aplikasi resmi atau situs web resmi yang Anda ketik sendiri alamatnya."
   },
   M03: {
@@ -40,9 +40,9 @@ const hasilPengetahuan = {
   M04: {
     level: "warning",
     badge: "WASPADA | M04",
-    title: "Scamming (Penipuan Hadiah / Lowongan Fiktif)",
-    desc: "Pesan menggunakan iming-iming keuntungan finansial tidak wajar untuk memancing korban mengirimkan sejumlah uang di muka dengan alasan pajak atau deposit.",
-    solution: "Abaikan tawaran tersebut. Undian atau rekrutmen kerja yang sah tidak pernah meminta transfer biaya administrasi atau deposit dari peserta."
+    title: "Scamming (Penipuan Hadiah / Giveaway / Lowongan Fiktif)",
+    desc: "Pesan menggunakan iming-iming hadiah undian, giveaway/airdrop kripto palsu, atau keuntungan finansial tidak wajar untuk memancing korban mengirimkan uang deposit atau menghubungkan dompet digital.",
+    solution: "Abaikan tawaran tersebut. Undian, giveaway, maupun rekrutmen kerja yang sah tidak pernah meminta transfer biaya administrasi, deposit, atau otorisasi dompet di awal."
   },
   M05: {
     level: "safe",
@@ -55,7 +55,7 @@ const hasilPengetahuan = {
     level: "warning",
     badge: "WASPADA | M06",
     title: "Quishing QRIS & Investasi / Pinjol Ilegal",
-    desc: "Pesan terindikasi memanfaatkan kode QRIS palsu (untuk menyedot saldo e-wallet/rekening), pengambilalihan akun pesan instan, atau penawaran investasi/pinjaman daring ilegal tanpa izin OJK.",
+    desc: "Pesan terindikasi memanfaatkan kode QRIS palsu (untuk menyedot saldo e-wallet/rekening), pengambilalihan akun pesan instan, atau penawaran investasi kripto/pinjaman daring ilegal tanpa izin OJK.",
     solution: "JANGAN memindai kode QRIS untuk klaim hadiah/refund (QRIS hanya untuk pembayaran keluar), jangan tautkan perangkat WhatsApp ke pihak asing, dan cek legalitas lembaga keuangan melalui Kontak OJK 157."
   },
   PARTIAL: {
@@ -130,7 +130,7 @@ const productionRules = [
     required: ["G01", "G03", "G07"],
     forbidden: [],
     target: "M04",
-    label: "Scamming Hadiah / Bansos via Tautan"
+    label: "Scamming Hadiah / Giveaway / Bansos via Tautan"
   },
   {
     id: "R11",
@@ -248,39 +248,65 @@ function ekstrakIndikatorDariTeks(teks) {
     detected.add("G01");
   }
 
+  // G02: Lampiran .apk
   if (/\.apk\b|aplikasi\s+undangan|instal\s+aplikasi|unduh\s+file/i.test(teks)) {
     detected.add("G02");
   }
 
-  if (/(https?:\/\/|www\.|bit\.ly|tinyurl\.com|s\.id|cutt\.ly|t\.me\/|\.[a-z]{2,4}\/[a-z0-9-_]+|\b[a-z0-9-]+\.(xyz|top|site|online|vip|club|info|link|icu)\b)/i.test(teks)) {
+  // G03: Tautan / URL mencurigakan (termasuk shortener, TLD berisiko, & spam Discord/Crypto)
+  if (
+    /(https?:\/\/|www\.|bit\.ly|tinyurl\.com|s\.id|cutt\.ly|t\.me\/|t\.co\/|linktr\.ee|\.[a-z]{2,4}\/[a-z0-9-_]+|\b[a-z0-9-]+\.(xyz|top|site|online|vip|club|info|link|icu|gift|win|bid|buzz|monster|tk|ml)\b)/i.test(teks) ||
+    /\b(discrod|dlscord|stearn|binancce)\b/i.test(teks)
+  ) {
     detected.add("G03");
   }
 
-  if (/\b(bank|bca|bri|bni|mandiri|bsi|cimb|btn|ojk|bi|bank\s+indonesia|pajak|djp|dirjen\s+pajak|polisi|polri|tilang|etle|jne|j&t|jnt|sicepat|anteraja|pos\s+indonesia|ekspedisi|resi|paket|bpjs|komdigi|kemensos|bansos|pln|telkomsel|indosat|xl)\b/i.test(teks)) {
+  // G04: Mengatasnamakan instansi resmi / platform besar
+  if (
+    /\b(bank|bca|bri|bni|mandiri|bsi|cimb|btn|ojk|bi|bank\s+indonesia|pajak|djp|dirjen\s+pajak|polisi|polri|tilang|etle|jne|j&t|jnt|sicepat|anteraja|pos\s+indonesia|ekspedisi|resi|paket|bpjs|komdigi|kemensos|bansos|pln|telkomsel|indosat|xl|discord\s+staff|steam\s+support|binance|elon\s+musk|spacex|tesla)\b/i.test(teks)
+  ) {
     detected.add("G04");
   }
 
-  if (/\b(otp|pin|password|kata\s+sandi|sandi|cvv|kredensial|kode\s+verifikasi|kode\s+rahasia|nik|nama\s+ibu\s+kandung)\b/i.test(teks)) {
+  // G05: Meminta data sensitif / OTP / Seed Phrase Wallet
+  if (
+    /\b(otp|pin|password|kata\s+sandi|sandi|cvv|kredensial|kode\s+verifikasi|kode\s+rahasia|nik|nama\s+ibu\s+kandung|seed\s+phrase|recovery\s+phrase|private\s+key|connect\s+wallet)\b/i.test(teks)
+  ) {
     detected.add("G05");
   }
 
-  if (/\b(blokir|diblokir|permanen|24\s*jam|segera|darurat|terakhir|sanksi|denda|hukum|pidana|penangguhan|nonaktif|dinonaktifkan|kadaluarsa|hangus|peringatan)\b/i.test(teks)) {
+  // G06: Kalimat mendesak / mengancam
+  if (
+    /\b(blokir|diblokir|permanen|24\s*jam|segera|darurat|terakhir|sanksi|denda|hukum|pidana|penangguhan|nonaktif|dinonaktifkan|kadaluarsa|hangus|peringatan|banned|suspended)\b/i.test(teks)
+  ) {
     detected.add("G06");
   }
 
-  if (/\b(selamat|pemenang|undian|hadiah|tunai|jackpot|giveaway|lowongan|loker|kerja\s+paruh\s+waktu|freelance|komisi|bantuan\s+dana|subsidi|cashback)\b/i.test(teks)) {
+  // G07: Tawaran hadiah / giveaway / airdrop / lowongan fiktif
+  if (
+    /\b(selamat|pemenang|undian|hadiah|tunai|jackpot|giveaway|airdrop|free\s+nitro|nitro\s+gratis|claim\s+btc|claim\s+eth|usdt|lowongan|loker|kerja\s+paruh\s+waktu|freelance|komisi|bantuan\s+dana|subsidi|cashback)\b/i.test(teks)
+  ) {
     detected.add("G07");
   }
 
-  if (/\b(transfer|biaya\s+admin|administrasi|pajak\s+hadiah|deposit|top\s*up|pembayaran\s+awal|tebus|ongkir|rekening|dana\s+talangan|rp\.?\s?\d+)\b/i.test(teks)) {
+  // G08: Meminta transfer uang / deposit di awal
+  if (
+    /\b(transfer|biaya\s+admin|administrasi|pajak\s+hadiah|deposit|top\s*up|pembayaran\s+awal|tebus|ongkir|rekening|dana\s+talangan|rp\.?\s?\d+|send\s+eth|send\s+btc)\b/i.test(teks)
+  ) {
     detected.add("G08");
   }
 
-  if (/\b(qris|qr\s*code|kode\s*qr|scan\s*qr|pindai\s*qr|tautkan\s*perangkat|linked\s*device|ambil\s*alih\s*akun|verifikasi\s*whatsapp)\b/i.test(teks)) {
+  // G09: Scan QRIS / Tautkan Perangkat
+  if (
+    /\b(qris|qr\s*code|kode\s*qr|scan\s*qr|pindai\s*qr|tautkan\s*perangkat|linked\s*device|ambil\s*alih\s*akun|verifikasi\s*whatsapp|scan\s+discord\s+qr)\b/i.test(teks)
+  ) {
     detected.add("G09");
   }
 
-  if (/\b(pinjol|pinjaman\s+online|tanpa\s+bi\s+checking|tanpa\s+slik|langsung\s+cair|cepat\s+cair|bunga\s+rendah|investasi|profit\s+tetap|cuan\s+pasti|titip\s+dana|trading\s+pasti\s+untung)\b/i.test(teks)) {
+  // G10: Investasi / Pinjol Ilegal / Kripto Bodong
+  if (
+    /\b(pinjol|pinjaman\s+online|tanpa\s+bi\s+checking|tanpa\s+slik|langsung\s+cair|cepat\s+cair|bunga\s+rendah|investasi|profit\s+tetap|cuan\s+pasti|titip\s+dana|trading\s+pasti\s+untung|crypto\s+multiplier|double\s+your\s+btc|double\s+your\s+eth)\b/i.test(teks)
+  ) {
     detected.add("G10");
   }
 
@@ -316,7 +342,7 @@ clearTextBtn.addEventListener("click", () => {
 });
 
 // ============================================================
-// URL RISK INSPECTOR (PEMINDAI TAUTAN AMAN)
+// URL RISK INSPECTOR (PEMINDAI TAUTAN AMAN + DISCORD/CRYPTO)
 // ============================================================
 
 const urlInspectorInput = document.getElementById("urlInspectorInput");
@@ -344,51 +370,111 @@ function analisisStrukturUrl(rawInput) {
 
   const hostname = parsed.hostname.toLowerCase();
   const fullLower = parsed.href.toLowerCase();
+  const fullPath = (hostname + parsed.pathname + parsed.search).toLowerCase();
   const flags = [];
+  const autoIndicators = new Set();
 
-  const shorteners = ["bit.ly", "tinyurl.com", "s.id", "cutt.ly", "t.me", "rebrand.ly", "shorturl.at", "ow.ly", "is.gd", "rb.gy"];
+  // 1. Layanan Pemendek URL
+  const shorteners = [
+    "bit.ly", "tinyurl.com", "s.id", "cutt.ly", "t.me", "t.co",
+    "rebrand.ly", "shorturl.at", "ow.ly", "is.gd", "rb.gy", "linktr.ee"
+  ];
   if (shorteners.some((s) => hostname === s || hostname.endsWith("." + s))) {
     flags.push("Menggunakan layanan pemendek tautan (URL Shortener) yang menyembunyikan alamat tujuan asli.");
+    autoIndicators.add("G03");
   }
 
-  const riskyTlds = [".xyz", ".top", ".site", ".online", ".vip", ".club", ".info", ".link", ".icu", ".buzz", ".click", ".gq", ".tk", ".ml"];
+  // 2. Ekstensi Domain (TLD) Berisiko Tinggi
+  const riskyTlds = [
+    ".xyz", ".top", ".site", ".online", ".vip", ".club", ".info",
+    ".link", ".icu", ".buzz", ".click", ".gq", ".tk", ".ml", ".gift", ".win", ".bid", ".monster"
+  ];
   if (riskyTlds.some((tld) => hostname.endsWith(tld))) {
     flags.push(`Menggunakan ekstensi domain berisiko tinggi (${hostname.slice(hostname.lastIndexOf("."))}).`);
+    autoIndicators.add("G03");
   }
 
+  // 3. Typosquatting & Pencatutan Brand Lokal, Gaming (Discord/Steam), & Crypto
   const officialDomains = [
     "bca.co.id", "klikbca.com", "bri.co.id", "bni.co.id", "bankmandiri.co.id",
     "bankbsi.co.id", "ojk.go.id", "bi.go.id", "pajak.go.id", "jne.co.id",
-    "jet.co.id", "posindonesia.co.id", "bpjs-kesehatan.go.id", "kemensos.go.id"
+    "jet.co.id", "posindonesia.co.id", "bpjs-kesehatan.go.id", "kemensos.go.id",
+    "discord.com", "discord.gg", "discordapp.com", "steamcommunity.com", "steampowered.com",
+    "binance.com", "coinbase.com", "metamask.io", "indodax.com", "tokocrypto.com"
   ];
-  const brandKeywords = ["bca", "bri", "bni", "mandiri", "bsi", "ojk", "pajak", "djp", "jne", "jnt", "bpjs", "kemensos", "bansos", "tilang", "etle"];
+  const brandKeywords = [
+    "bca", "bri", "bni", "mandiri", "bsi", "ojk", "pajak", "djp", "jne", "jnt",
+    "bpjs", "kemensos", "bansos", "tilang", "etle",
+    "discord", "discrod", "dlscord", "nitro", "steam", "stearn", "steamcommunity",
+    "binance", "binancce", "coinbase", "metamask", "trustwallet", "indodax",
+    "elon", "musk", "tesla", "spacex"
+  ];
   const isOfficialHost = officialDomains.some((dom) => hostname === dom || hostname.endsWith("." + dom));
 
-  if (!isOfficialHost && brandKeywords.some((kw) => hostname.includes(kw))) {
-    flags.push("Indikasi penyamaran nama instansi/bank resmi (typosquatting) pada domain tidak resmi.");
+  if (!isOfficialHost) {
+    const matchedBrand = brandKeywords.find((kw) => hostname.includes(kw));
+    if (matchedBrand) {
+      flags.push(`Indikasi penyamaran atau pencatutan nama "${matchedBrand}" pada domain tidak resmi (typosquatting).`);
+      autoIndicators.add("G03");
+    }
   }
 
+  // 4. Pola URL Spam Crypto / Giveaway / Airdrop / Wallet Drainer Khas Discord
+  const cryptoGiveawayPatterns = [
+    "airdrop", "giveaway", "free-nitro", "nitro-free", "claim-btc", "claim-eth",
+    "elon-musk", "musk-event", "crypto-bonus", "usdt", "web3-claim", "mint-free", "wallet-connect"
+  ];
+  if (!isOfficialHost && cryptoGiveawayPatterns.some((pat) => fullPath.includes(pat))) {
+    flags.push("Struktur tautan mengandung pola kampanye giveaway/airdrop kripto palsu yang marak di Discord.");
+    autoIndicators.add("G03");
+    autoIndicators.add("G07");
+  }
+
+  // 5. Pola URL Pemancing Kredensial / Login / OTP
+  if (!isOfficialHost && /(login|verify|verifikasi|otp|pin|update-akun|blokir|wallet|seed)/i.test(fullPath)) {
+    flags.push("Tautan non-resmi mengarah ke halaman verifikasi akun, login, atau otorisasi dompet sensitif.");
+    autoIndicators.add("G03");
+    autoIndicators.add("G05");
+  }
+
+  // 6. Pola URL Pinjol Ilegal / Investasi Bodong
+  if (!isOfficialHost && /(pinjol|dana-cepat|profit-tetap|investasi-cuan|trading-vip|crypto-multiplier)/i.test(fullPath)) {
+    flags.push("Tautan mengarah ke penawaran investasi kripto atau pinjaman cepat tidak resmi.");
+    autoIndicators.add("G03");
+    autoIndicators.add("G10");
+  }
+
+  // 7. Protokol HTTP Tidak Terenkripsi
   if (parsed.protocol === "http:" && /^http:\/\//i.test(rawInput.trim())) {
     flags.push("Menggunakan protokol HTTP tidak terenkripsi (bukan HTTPS).");
+    autoIndicators.add("G03");
   }
 
+  // 8. Alamat IP Langsung
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
     flags.push("Menggunakan alamat IP langsung sebagai pengganti nama domain resmi.");
+    autoIndicators.add("G03");
   }
 
+  // 9. Tautan Langsung ke File .APK
   if (fullLower.endsWith(".apk") || fullLower.includes(".apk?")) {
     flags.push("Tautan mengarah langsung ke pengunduhan berkas instalasi Android (.apk).");
+    autoIndicators.add("G02");
+    autoIndicators.add("G03");
   }
 
+  // 10. Subdomain / Tanda Hubung Berlebihan
   if ((hostname.match(/-/g) || []).length >= 2 || hostname.split(".").length >= 4) {
     flags.push("Struktur subdomain atau tanda hubung (-) berlebihan yang umum dipakai situs tiruan.");
+    autoIndicators.add("G03");
   }
 
   return {
     valid: true,
     hostname,
     isOfficialHost,
-    flags
+    flags,
+    autoIndicators: Array.from(autoIndicators)
   };
 }
 
@@ -411,27 +497,31 @@ inspectUrlBtn.addEventListener("click", () => {
   }
 
   if (hasil.flags.length > 0) {
+    const detectedList = hasil.autoIndicators;
+    if (assumeUnknownSender.checked && !detectedList.includes("G01")) {
+      detectedList.unshift("G01");
+    }
+
     urlInspectorResult.classList.add("danger");
     urlInspectorResult.innerHTML = `
       <strong>Terdeteksi ${hasil.flags.length} Anomali pada Domain (<code>${hasil.hostname}</code>):</strong>
       <ul>${hasil.flags.map((f) => `<li>${f}</li>`).join("")}</ul>
     `;
-    urlInspectorStatus.textContent = "Tautan berisiko (G03 dicentang)";
+    urlInspectorStatus.textContent = `Tautan berisiko (${detectedList.join(", ")} dicentang)`;
     urlInspectorStatus.classList.add("found");
 
     checkboxes.forEach((cb) => {
-      if (cb.value === "G03") cb.checked = true;
-      if (cb.value === "G01" && assumeUnknownSender.checked) cb.checked = true;
+      if (detectedList.includes(cb.value)) cb.checked = true;
     });
     updateCounter();
   } else if (hasil.isOfficialHost) {
     urlInspectorResult.classList.add("safe");
-    urlInspectorResult.innerHTML = `<strong>Domain Resmi Terverifikasi (<code>${hasil.hostname}</code>):</strong> Struktur domain utama cocok dengan daftar situs resmi instansi/perbankan.`;
+    urlInspectorResult.innerHTML = `<strong>Domain Resmi Terverifikasi (<code>${hasil.hostname}</code>):</strong> Struktur domain utama cocok dengan daftar situs resmi instansi/platform.`;
     urlInspectorStatus.textContent = "Domain resmi teridentifikasi";
     urlInspectorStatus.classList.add("found");
   } else {
     urlInspectorResult.classList.add("warning");
-    urlInspectorResult.innerHTML = `<strong>Domain Umum (<code>${hasil.hostname}</code>):</strong> Tidak ditemukan pola pemendek URL atau penyamaran bank, namun tetap pastikan keaslian pengirim sebelum mengisi data pribadi.`;
+    urlInspectorResult.innerHTML = `<strong>Domain Umum (<code>${hasil.hostname}</code>):</strong> Tidak ditemukan pola pemendek URL atau penyamaran domain terdaftar, namun tetap pastikan keaslian pengirim sebelum mengisi data pribadi atau menghubungkan dompet digital.`;
     urlInspectorStatus.textContent = "Selesai diperiksa";
     urlInspectorStatus.classList.remove("found");
   }
@@ -624,7 +714,7 @@ shareWaBtn.addEventListener("click", () => {
   if (!lastDiagnosisPayload) return;
 
   const pesanWa = [
-    `*PERINGATAN KEAMANAN DIGITAL | CekAman.id*`,
+    `*PERINGATAN KEAMANAN DIGITAL | CekAman ID*`,
     `Status: *${lastDiagnosisPayload.badge}*`,
     `Modus: *${lastDiagnosisPayload.title}*`,
     ``,
