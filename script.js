@@ -1,93 +1,5 @@
 // ============================================================
-// DATA PRATINJAU INTERAKTIF HERO
-// ============================================================
-
-const heroPreviews = {
-  phishing: {
-    sender: "+62 812-99XX-XXXX",
-    meta: "Nomor tidak terdaftar di kontak • 09.41",
-    html: `<p><mark class="hl-info">Yth. Nasabah, akun M-Banking</mark> Anda akan <mark class="hl-warn">diblokir permanen dalam 24 jam</mark>. Segera lakukan pembaruan data melalui tautan berikut: <mark class="hl-danger">bit.ly/verif-akun-id</mark></p>`,
-    annotations: [
-      { code: "G01", text: "Pengirim tidak dikenal" },
-      { code: "G03", text: "Tautan pemendek URL tidak resmi" },
-      { code: "G04", text: "Mengatasnamakan pihak perbankan" },
-      { code: "G06", text: "Kalimat intimidasi / mendesak" }
-    ],
-    ruleLabel: "Kesimpulan (Aturan R3):",
-    verdict: "Indikasi Phishing Website (M02)",
-    level: "danger"
-  },
-  apk: {
-    sender: "+62 857-41XX-XXXX",
-    meta: "Nomor tidak terdaftar di kontak • 14.18",
-    html: `<p>Selamat siang, mohon izin mengirimkan <mark class="hl-danger">Surat_Undangan_Resmi.apk</mark> (4.2 MB). Silakan unduh dan instal untuk membuka detail acara.</p>`,
-    annotations: [
-      { code: "G01", text: "Pengirim tidak dikenal" },
-      { code: "G02", text: "Lampiran berkas instalasi .apk" }
-    ],
-    ruleLabel: "Kesimpulan (Aturan R1):",
-    verdict: "Indikasi Malware Sniffing (M01)",
-    level: "danger"
-  },
-  scam: {
-    sender: "+62 878-33XX-XXXX",
-    meta: "Nomor tidak terdaftar di kontak • 19.05",
-    html: `<p>Selamat! Nomor Anda terpilih sebagai <mark class="hl-warn">pemenang undian tunai Rp15.000.000</mark>. Klaim hadiah sekarang dengan <mark class="hl-danger">transfer biaya administrasi Rp250.000</mark>.</p>`,
-    annotations: [
-      { code: "G01", text: "Pengirim tidak dikenal" },
-      { code: "G07", text: "Tawaran hadiah undian fiktif" },
-      { code: "G08", text: "Meminta transfer biaya di awal" }
-    ],
-    ruleLabel: "Kesimpulan (Aturan R5):",
-    verdict: "Indikasi Scamming Hadiah (M04)",
-    level: "warning"
-  }
-};
-
-const previewTabs = document.querySelectorAll(".preview-tab");
-const previewSender = document.getElementById("previewSender");
-const previewMeta = document.getElementById("previewMeta");
-const previewBubble = document.getElementById("previewBubble");
-const previewAnnotations = document.getElementById("previewAnnotations");
-const previewVerdictBox = document.getElementById("previewVerdictBox");
-const previewRuleLabel = document.getElementById("previewRuleLabel");
-const previewVerdictText = document.getElementById("previewVerdictText");
-
-previewTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    const key = tab.dataset.preview;
-    const item = heroPreviews[key];
-    if (!item) return;
-
-    previewTabs.forEach((t) => {
-      t.classList.remove("active");
-      t.setAttribute("aria-selected", "false");
-    });
-    tab.classList.add("active");
-    tab.setAttribute("aria-selected", "true");
-
-    previewSender.textContent = item.sender;
-    previewMeta.textContent = item.meta;
-    previewBubble.innerHTML = item.html;
-    previewAnnotations.innerHTML = item.annotations
-      .map(
-        (anno) => `
-        <div class="anno-row">
-          <span class="anno-code">${anno.code}</span>
-          <span>${anno.text}</span>
-        </div>
-      `
-      )
-      .join("");
-
-    previewRuleLabel.textContent = item.ruleLabel;
-    previewVerdictText.textContent = item.verdict;
-    previewVerdictBox.className = `preview-verdict ${item.level === "warning" ? "warning" : ""}`.trim();
-  });
-});
-
-// ============================================================
-// BASIS PENGETAHUAN & MESIN INFERENSI FORWARD CHAINING (R1-R10)
+// BASIS PENGETAHUAN & MESIN INFERENSI FORWARD CHAINING (R1-R13)
 // ============================================================
 
 const faktaDeskripsi = {
@@ -98,135 +10,435 @@ const faktaDeskripsi = {
   G05: "Meminta Data Sensitif / OTP (G05)",
   G06: "Kalimat Mendesak / Mengancam (G06)",
   G07: "Tawaran Hadiah / Lowongan Fiktif (G07)",
-  G08: "Meminta Transfer Uang di Awal (G08)"
+  G08: "Meminta Transfer Uang di Awal (G08)",
+  G09: "Scan QRIS / Tautkan Perangkat (G09)",
+  G10: "Investasi / Pinjol Ilegal (G10)"
 };
 
 const hasilPengetahuan = {
   M01: {
     level: "danger",
-    badge: "RISIKO SANGAT TINGGI • M01",
+    badge: "RISIKO SANGAT TINGGI | M01",
     title: "Malware Sniffing (Aplikasi Berbahaya .APK)",
     desc: "Pesan terindikasi menyebarkan file aplikasi Android (.apk) modifikasi yang dirancang untuk mencuri akses SMS, notifikasi perbankan, dan kode OTP di ponsel korban.",
     solution: "JANGAN PERNAH mengunduh atau menginstal berkas .apk dari pesan. Segera hapus pesan tersebut dan blokir nomor pengirim."
   },
   M02: {
     level: "danger",
-    badge: "RISIKO TINGGI • M02",
+    badge: "RISIKO TINGGI | M02",
     title: "Phishing Website (Pencurian Kredensial)",
     desc: "Pesan mengarahkan Anda ke situs palsu menyerupai halaman login resmi bank atau instansi untuk mencuri PIN, kata sandi, dan kode OTP Anda.",
     solution: "Jangan mengeklik tautan apa pun di dalam pesan. Selalu periksa informasi akun hanya melalui aplikasi resmi atau situs web resmi yang Anda ketik sendiri alamatnya."
   },
   M03: {
     level: "warning",
-    badge: "WASPADA • M03",
+    badge: "WASPADA | M03",
     title: "Social Engineering (Rekayasa Sosial)",
     desc: "Pelaku memanfaatkan kepanikan, rasa takut, atau kepatuhan terhadap otoritas agar korban menuruti instruksi tanpa berpikir panjang.",
     solution: "Tetap tenang dan jangan terburu-buru. Lakukan konfirmasi langsung ke call center resmi instansi terkait (seperti Halo BCA 1500888 atau BRI 14017) sebelum bertindak."
   },
   M04: {
     level: "warning",
-    badge: "WASPADA • M04",
+    badge: "WASPADA | M04",
     title: "Scamming (Penipuan Hadiah / Lowongan Fiktif)",
     desc: "Pesan menggunakan iming-iming keuntungan finansial tidak wajar untuk memancing korban mengirimkan sejumlah uang di muka dengan alasan pajak atau deposit.",
     solution: "Abaikan tawaran tersebut. Undian atau rekrutmen kerja yang sah tidak pernah meminta transfer biaya administrasi atau deposit dari peserta."
   },
   M05: {
     level: "safe",
-    badge: "INDIKASI RENDAH • M05",
+    badge: "INDIKASI RENDAH | M05",
     title: "Pesan Cenderung Aman (Tidak Terindikasi Modus Berbahaya)",
-    desc: "Berdasarkan indikator yang Anda pilih, pesan tidak memuat ciri teknis penipuan berbahaya seperti berkas .apk, tautan phishing, permintaan OTP, maupun permintaan transfer.",
+    desc: "Berdasarkan indikator yang Anda pilih, pesan tidak memuat ciri teknis penipuan berbahaya seperti berkas .apk, tautan phishing, QRIS palsu, maupun permintaan transfer.",
     solution: "Tetap jaga kewaspadaan digital. Jangan pernah membagikan kode OTP, PIN, atau kata sandi kepada siapa pun meskipun mengaku dari pihak resmi."
+  },
+  M06: {
+    level: "warning",
+    badge: "WASPADA | M06",
+    title: "Quishing QRIS & Investasi / Pinjol Ilegal",
+    desc: "Pesan terindikasi memanfaatkan kode QRIS palsu (untuk menyedot saldo e-wallet/rekening), pengambilalihan akun pesan instan, atau penawaran investasi/pinjaman daring ilegal tanpa izin OJK.",
+    solution: "JANGAN memindai kode QRIS untuk klaim hadiah/refund (QRIS hanya untuk pembayaran keluar), jangan tautkan perangkat WhatsApp ke pihak asing, dan cek legalitas lembaga keuangan melalui Kontak OJK 157."
   },
   PARTIAL: {
     level: "warning",
-    badge: "PERLU VERIFIKASI • PARSIAL",
+    badge: "PERLU VERIFIKASI | PARSIAL",
     title: "Indikasi Mencurigakan (Pola Parsial)",
     desc: "Kombinasi ciri yang Anda pilih mengandung elemen berisiko, namun belum membentuk pola aturan spesifik secara penuh. Pesan tetap berpotensi merupakan upaya penipuan.",
     solution: "Hindari mengeklik tautan atau membalas pesan sebelum memverifikasi kebenaran pengirim melalui kanal komunikasi resmi."
   }
 };
 
+// Definisi Eksplisit 13 Production Rules untuk Inferensi & Explanation Facility
+const productionRules = [
+  {
+    id: "R1",
+    required: ["G01", "G02"],
+    forbidden: [],
+    target: "M01",
+    label: "Malware Sniffing via APK Berbahaya"
+  },
+  {
+    id: "R7",
+    required: ["G01", "G02", "G04"],
+    forbidden: [],
+    target: "M01",
+    label: "Malware APK Berkedok Resi / Instansi"
+  },
+  {
+    id: "R2",
+    required: ["G01", "G03", "G05"],
+    forbidden: [],
+    target: "M02",
+    label: "Phishing Website Pencurian Kredensial"
+  },
+  {
+    id: "R3",
+    required: ["G01", "G04", "G06", "G03"],
+    forbidden: [],
+    target: "M02",
+    label: "Phishing Website Berkedok Instansi"
+  },
+  {
+    id: "R8",
+    required: ["G01", "G03", "G04", "G05"],
+    forbidden: [],
+    target: "M02",
+    label: "Phishing OTP Berkedok Layanan Resmi"
+  },
+  {
+    id: "R4",
+    required: ["G01", "G04", "G06"],
+    forbidden: ["G02", "G03"],
+    target: "M03",
+    label: "Social Engineering (Rekayasa Sosial)"
+  },
+  {
+    id: "R9",
+    required: ["G01", "G04", "G06", "G08"],
+    forbidden: ["G02", "G03"],
+    target: "M03",
+    label: "Social Engineering Pemerasan / Darurat"
+  },
+  {
+    id: "R5",
+    required: ["G01", "G07", "G08"],
+    forbidden: [],
+    target: "M04",
+    label: "Scamming Hadiah / Lowongan Fiktif"
+  },
+  {
+    id: "R10",
+    required: ["G01", "G03", "G07"],
+    forbidden: [],
+    target: "M04",
+    label: "Scamming Hadiah / Bansos via Tautan"
+  },
+  {
+    id: "R11",
+    required: ["G01", "G09"],
+    forbidden: [],
+    target: "M06",
+    label: "Quishing QRIS / Pengambilalihan Akun"
+  },
+  {
+    id: "R12",
+    required: ["G01", "G10", "G08"],
+    forbidden: [],
+    target: "M06",
+    label: "Investasi Bodong / Pinjol Ilegal Berbasis Deposit"
+  },
+  {
+    id: "R13",
+    required: ["G01", "G03", "G10"],
+    forbidden: [],
+    target: "M06",
+    label: "Tautan Pinjol Ilegal / Investasi Fiktif"
+  },
+  {
+    id: "R6",
+    required: [],
+    forbidden: ["G02", "G03", "G05", "G08", "G09", "G10"],
+    target: "M05",
+    label: "Pesan Aman / Tidak Terindikasi"
+  }
+];
+
 const presets = {
   phishing: ["G01", "G03", "G04", "G05", "G06"],
   apk: ["G01", "G02"],
-  scam: ["G01", "G07", "G08"]
+  scam: ["G01", "G07", "G08"],
+  quishing: ["G01", "G09", "G10"]
 };
 
-// Mesin Inferensi Runut Maju (Forward Chaining R1-R10)
 function jalankanForwardChaining(fakta) {
   const has = (kode) => fakta.includes(kode);
   const firedRules = [];
+  const evaluations = [];
   let konklusi = null;
+  let primaryRuleId = null;
 
-  // R1: IF G01 AND G02 THEN M01
-  if (has("G01") && has("G02")) {
-    firedRules.push("R1 -> M01 (Malware Sniffing)");
-    if (!konklusi) konklusi = "M01";
-  }
+  for (const rule of productionRules) {
+    const missingReq = rule.required.filter((code) => !has(code));
+    const presentForbidden = rule.forbidden.filter((code) => has(code));
+    let isMatched = missingReq.length === 0 && presentForbidden.length === 0;
 
-  // R7: IF G01 AND G02 AND G04 THEN M01
-  if (has("G01") && has("G02") && has("G04")) {
-    firedRules.push("R7 -> M01 (Malware APK Berkedok Resi/Instansi)");
-    if (!konklusi) konklusi = "M01";
-  }
+    if (rule.id === "R6" && konklusi !== null) {
+      isMatched = false;
+    }
 
-  // R2: IF G01 AND G03 AND G05 THEN M02
-  if (has("G01") && has("G03") && has("G05")) {
-    firedRules.push("R2 -> M02 (Phishing Kredensial)");
-    if (!konklusi) konklusi = "M02";
-  }
-
-  // R3: IF G01 AND G04 AND G06 AND G03 THEN M02
-  if (has("G01") && has("G04") && has("G06") && has("G03")) {
-    firedRules.push("R3 -> M02 (Phishing Berkedok Instansi)");
-    if (!konklusi) konklusi = "M02";
-  }
-
-  // R8: IF G01 AND G03 AND G04 AND G05 THEN M02
-  if (has("G01") && has("G03") && has("G04") && has("G05")) {
-    firedRules.push("R8 -> M02 (Phishing OTP Berkedok Layanan Resmi)");
-    if (!konklusi) konklusi = "M02";
-  }
-
-  // R4: IF G01 AND G04 AND G06 AND NOT G02 AND NOT G03 THEN M03
-  if (has("G01") && has("G04") && has("G06") && !has("G02") && !has("G03")) {
-    firedRules.push("R4 -> M03 (Social Engineering)");
-    if (!konklusi) konklusi = "M03";
-  }
-
-  // R9: IF G01 AND G04 AND G06 AND G08 AND NOT G02 AND NOT G03 THEN M03
-  if (has("G01") && has("G04") && has("G06") && has("G08") && !has("G02") && !has("G03")) {
-    firedRules.push("R9 -> M03 (Social Engineering Pemerasan/Darurat)");
-    if (!konklusi) konklusi = "M03";
-  }
-
-  // R5: IF G01 AND G07 AND G08 THEN M04
-  if (has("G01") && has("G07") && has("G08")) {
-    firedRules.push("R5 -> M04 (Scamming Hadiah/Loker)");
-    if (!konklusi) konklusi = "M04";
-  }
-
-  // R10: IF G01 AND G03 AND G07 THEN M04
-  if (has("G01") && has("G03") && has("G07")) {
-    firedRules.push("R10 -> M04 (Scamming Hadiah/Bansos via Tautan)");
-    if (!konklusi) konklusi = "M04";
-  }
-
-  // R6: IF NOT G02 AND NOT G03 AND NOT G05 AND NOT G08 THEN M05
-  if (!has("G02") && !has("G03") && !has("G05") && !has("G08") && !konklusi) {
-    firedRules.push("R6 -> M05 (Pesan Aman)");
-    konklusi = "M05";
+    if (isMatched) {
+      firedRules.push(`${rule.id} -> ${rule.target} (${rule.label})`);
+      if (!konklusi) {
+        konklusi = rule.target;
+        primaryRuleId = rule.id;
+      }
+      evaluations.push({
+        id: rule.id,
+        target: rule.target,
+        label: rule.label,
+        fired: true,
+        reason: `Terpenuhi seluruh premis (${rule.required.length > 0 ? rule.required.join(" + ") : "tanpa indikator berisiko"})`
+      });
+    } else {
+      const reasons = [];
+      if (rule.id === "R6" && konklusi !== null) {
+        reasons.push(`Dilewati karena modus risiko (${konklusi}) sudah terdeteksi`);
+      } else {
+        if (missingReq.length > 0) reasons.push(`Kurang syarat ${missingReq.join(", ")}`);
+        if (presentForbidden.length > 0) reasons.push(`Terdapat pengecualian ${presentForbidden.join(", ")}`);
+      }
+      evaluations.push({
+        id: rule.id,
+        target: rule.target,
+        label: rule.label,
+        fired: false,
+        reason: reasons.join(" | ")
+      });
+    }
   }
 
   if (!konklusi) {
     konklusi = "PARTIAL";
   }
 
-  return { konklusi, firedRules };
+  evaluations.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
+
+  return { konklusi, primaryRuleId, firedRules, evaluations };
 }
 
 // ============================================================
-// INTERAKSI UI & EVENT LISTENERS
+// SMART TEXT SCANNER (EKSTRAKSI INDIKATOR + AUTO-RESIZE)
+// ============================================================
+
+const rawMessageInput = document.getElementById("rawMessageInput");
+const assumeUnknownSender = document.getElementById("assumeUnknownSender");
+const scanTextBtn = document.getElementById("scanTextBtn");
+const clearTextBtn = document.getElementById("clearTextBtn");
+const scannerStatus = document.getElementById("scannerStatus");
+
+function autoResizeTextarea() {
+  rawMessageInput.style.height = "auto";
+  rawMessageInput.style.height = `${Math.min(rawMessageInput.scrollHeight, 240)}px`;
+}
+
+rawMessageInput.addEventListener("input", autoResizeTextarea);
+
+function ekstrakIndikatorDariTeks(teks) {
+  const detected = new Set();
+  if (assumeUnknownSender.checked) {
+    detected.add("G01");
+  }
+
+  if (/\.apk\b|aplikasi\s+undangan|instal\s+aplikasi|unduh\s+file/i.test(teks)) {
+    detected.add("G02");
+  }
+
+  if (/(https?:\/\/|www\.|bit\.ly|tinyurl\.com|s\.id|cutt\.ly|t\.me\/|\.[a-z]{2,4}\/[a-z0-9-_]+|\b[a-z0-9-]+\.(xyz|top|site|online|vip|club|info|link|icu)\b)/i.test(teks)) {
+    detected.add("G03");
+  }
+
+  if (/\b(bank|bca|bri|bni|mandiri|bsi|cimb|btn|ojk|bi|bank\s+indonesia|pajak|djp|dirjen\s+pajak|polisi|polri|tilang|etle|jne|j&t|jnt|sicepat|anteraja|pos\s+indonesia|ekspedisi|resi|paket|bpjs|komdigi|kemensos|bansos|pln|telkomsel|indosat|xl)\b/i.test(teks)) {
+    detected.add("G04");
+  }
+
+  if (/\b(otp|pin|password|kata\s+sandi|sandi|cvv|kredensial|kode\s+verifikasi|kode\s+rahasia|nik|nama\s+ibu\s+kandung)\b/i.test(teks)) {
+    detected.add("G05");
+  }
+
+  if (/\b(blokir|diblokir|permanen|24\s*jam|segera|darurat|terakhir|sanksi|denda|hukum|pidana|penangguhan|nonaktif|dinonaktifkan|kadaluarsa|hangus|peringatan)\b/i.test(teks)) {
+    detected.add("G06");
+  }
+
+  if (/\b(selamat|pemenang|undian|hadiah|tunai|jackpot|giveaway|lowongan|loker|kerja\s+paruh\s+waktu|freelance|komisi|bantuan\s+dana|subsidi|cashback)\b/i.test(teks)) {
+    detected.add("G07");
+  }
+
+  if (/\b(transfer|biaya\s+admin|administrasi|pajak\s+hadiah|deposit|top\s*up|pembayaran\s+awal|tebus|ongkir|rekening|dana\s+talangan|rp\.?\s?\d+)\b/i.test(teks)) {
+    detected.add("G08");
+  }
+
+  if (/\b(qris|qr\s*code|kode\s*qr|scan\s*qr|pindai\s*qr|tautkan\s*perangkat|linked\s*device|ambil\s*alih\s*akun|verifikasi\s*whatsapp)\b/i.test(teks)) {
+    detected.add("G09");
+  }
+
+  if (/\b(pinjol|pinjaman\s+online|tanpa\s+bi\s+checking|tanpa\s+slik|langsung\s+cair|cepat\s+cair|bunga\s+rendah|investasi|profit\s+tetap|cuan\s+pasti|titip\s+dana|trading\s+pasti\s+untung)\b/i.test(teks)) {
+    detected.add("G10");
+  }
+
+  return Array.from(detected);
+}
+
+scanTextBtn.addEventListener("click", () => {
+  const teks = rawMessageInput.value.trim();
+  if (!teks) {
+    scannerStatus.textContent = "Tempel teks pesan terlebih dahulu.";
+    scannerStatus.classList.remove("found");
+    rawMessageInput.focus();
+    return;
+  }
+
+  const hasilEkstraksi = ekstrakIndikatorDariTeks(teks);
+  checkboxes.forEach((cb) => {
+    cb.checked = hasilEkstraksi.includes(cb.value);
+  });
+  updateCounter();
+
+  scannerStatus.textContent = `Terdeteksi ${hasilEkstraksi.length} indikator (${hasilEkstraksi.join(", ") || "tidak ada"})`;
+  scannerStatus.classList.add("found");
+
+  form.dispatchEvent(new Event("submit"));
+});
+
+clearTextBtn.addEventListener("click", () => {
+  rawMessageInput.value = "";
+  autoResizeTextarea();
+  scannerStatus.textContent = "Menunggu teks pesan...";
+  scannerStatus.classList.remove("found");
+});
+
+// ============================================================
+// URL RISK INSPECTOR (PEMINDAI TAUTAN AMAN)
+// ============================================================
+
+const urlInspectorInput = document.getElementById("urlInspectorInput");
+const inspectUrlBtn = document.getElementById("inspectUrlBtn");
+const urlInspectorStatus = document.getElementById("urlInspectorStatus");
+const urlInspectorResult = document.getElementById("urlInspectorResult");
+
+function analisisStrukturUrl(rawInput) {
+  let cleanUrl = rawInput.trim();
+  if (!cleanUrl) return null;
+
+  if (!/^https?:\/\//i.test(cleanUrl)) {
+    cleanUrl = "http://" + cleanUrl;
+  }
+
+  let parsed;
+  try {
+    parsed = new URL(cleanUrl);
+  } catch (err) {
+    return {
+      valid: false,
+      message: "Format tautan tidak valid. Pastikan Anda menempelkan alamat URL yang lengkap."
+    };
+  }
+
+  const hostname = parsed.hostname.toLowerCase();
+  const fullLower = parsed.href.toLowerCase();
+  const flags = [];
+
+  const shorteners = ["bit.ly", "tinyurl.com", "s.id", "cutt.ly", "t.me", "rebrand.ly", "shorturl.at", "ow.ly", "is.gd", "rb.gy"];
+  if (shorteners.some((s) => hostname === s || hostname.endsWith("." + s))) {
+    flags.push("Menggunakan layanan pemendek tautan (URL Shortener) yang menyembunyikan alamat tujuan asli.");
+  }
+
+  const riskyTlds = [".xyz", ".top", ".site", ".online", ".vip", ".club", ".info", ".link", ".icu", ".buzz", ".click", ".gq", ".tk", ".ml"];
+  if (riskyTlds.some((tld) => hostname.endsWith(tld))) {
+    flags.push(`Menggunakan ekstensi domain berisiko tinggi (${hostname.slice(hostname.lastIndexOf("."))}).`);
+  }
+
+  const officialDomains = [
+    "bca.co.id", "klikbca.com", "bri.co.id", "bni.co.id", "bankmandiri.co.id",
+    "bankbsi.co.id", "ojk.go.id", "bi.go.id", "pajak.go.id", "jne.co.id",
+    "jet.co.id", "posindonesia.co.id", "bpjs-kesehatan.go.id", "kemensos.go.id"
+  ];
+  const brandKeywords = ["bca", "bri", "bni", "mandiri", "bsi", "ojk", "pajak", "djp", "jne", "jnt", "bpjs", "kemensos", "bansos", "tilang", "etle"];
+  const isOfficialHost = officialDomains.some((dom) => hostname === dom || hostname.endsWith("." + dom));
+
+  if (!isOfficialHost && brandKeywords.some((kw) => hostname.includes(kw))) {
+    flags.push("Indikasi penyamaran nama instansi/bank resmi (typosquatting) pada domain tidak resmi.");
+  }
+
+  if (parsed.protocol === "http:" && /^http:\/\//i.test(rawInput.trim())) {
+    flags.push("Menggunakan protokol HTTP tidak terenkripsi (bukan HTTPS).");
+  }
+
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) {
+    flags.push("Menggunakan alamat IP langsung sebagai pengganti nama domain resmi.");
+  }
+
+  if (fullLower.endsWith(".apk") || fullLower.includes(".apk?")) {
+    flags.push("Tautan mengarah langsung ke pengunduhan berkas instalasi Android (.apk).");
+  }
+
+  if ((hostname.match(/-/g) || []).length >= 2 || hostname.split(".").length >= 4) {
+    flags.push("Struktur subdomain atau tanda hubung (-) berlebihan yang umum dipakai situs tiruan.");
+  }
+
+  return {
+    valid: true,
+    hostname,
+    isOfficialHost,
+    flags
+  };
+}
+
+inspectUrlBtn.addEventListener("click", () => {
+  const inputVal = urlInspectorInput.value.trim();
+  if (!inputVal) {
+    urlInspectorStatus.textContent = "Tempel tautan terlebih dahulu.";
+    urlInspectorStatus.classList.remove("found");
+    urlInspectorInput.focus();
+    return;
+  }
+
+  const hasil = analisisStrukturUrl(inputVal);
+  urlInspectorResult.classList.remove("hidden", "danger", "warning", "safe");
+
+  if (!hasil.valid) {
+    urlInspectorResult.classList.add("warning");
+    urlInspectorResult.innerHTML = `<strong>Perhatian:</strong> ${hasil.message}`;
+    return;
+  }
+
+  if (hasil.flags.length > 0) {
+    urlInspectorResult.classList.add("danger");
+    urlInspectorResult.innerHTML = `
+      <strong>Terdeteksi ${hasil.flags.length} Anomali pada Domain (<code>${hasil.hostname}</code>):</strong>
+      <ul>${hasil.flags.map((f) => `<li>${f}</li>`).join("")}</ul>
+    `;
+    urlInspectorStatus.textContent = "Tautan berisiko (G03 dicentang)";
+    urlInspectorStatus.classList.add("found");
+
+    checkboxes.forEach((cb) => {
+      if (cb.value === "G03") cb.checked = true;
+      if (cb.value === "G01" && assumeUnknownSender.checked) cb.checked = true;
+    });
+    updateCounter();
+  } else if (hasil.isOfficialHost) {
+    urlInspectorResult.classList.add("safe");
+    urlInspectorResult.innerHTML = `<strong>Domain Resmi Terverifikasi (<code>${hasil.hostname}</code>):</strong> Struktur domain utama cocok dengan daftar situs resmi instansi/perbankan.`;
+    urlInspectorStatus.textContent = "Domain resmi teridentifikasi";
+    urlInspectorStatus.classList.add("found");
+  } else {
+    urlInspectorResult.classList.add("warning");
+    urlInspectorResult.innerHTML = `<strong>Domain Umum (<code>${hasil.hostname}</code>):</strong> Tidak ditemukan pola pemendek URL atau penyamaran bank, namun tetap pastikan keaslian pengirim sebelum mengisi data pribadi.`;
+    urlInspectorStatus.textContent = "Selesai diperiksa";
+    urlInspectorStatus.classList.remove("found");
+  }
+});
+
+// ============================================================
+// INTERAKSI FORM, EXPLANATION FACILITY, SHARE WA, PDF & RIWAYAT
 // ============================================================
 
 const form = document.getElementById("expertForm");
@@ -239,10 +451,11 @@ const historyWrapper = document.getElementById("historyWrapper");
 const historyList = document.getElementById("historyList");
 const clearHistoryBtn = document.getElementById("clearHistoryBtn");
 let sessionHistory = [];
+let lastDiagnosisPayload = null;
 
 function updateCounter() {
-  const checkedCount = document.querySelectorAll('input[name="gejala"]:checked').length;
-  selectedCounter.textContent = `${checkedCount} indikator dipilih`;
+  const count = document.querySelectorAll('input[name="gejala"]:checked').length;
+  selectedCounter.textContent = `${count} indikator dipilih`;
 }
 
 checkboxes.forEach((cb) => cb.addEventListener("change", updateCounter));
@@ -270,8 +483,17 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  const { konklusi, firedRules } = jalankanForwardChaining(faktaTerpilih);
+  const { konklusi, primaryRuleId, firedRules, evaluations } = jalankanForwardChaining(faktaTerpilih);
   const data = hasilPengetahuan[konklusi];
+
+  lastDiagnosisPayload = {
+    konklusi,
+    badge: data.badge,
+    title: data.title,
+    desc: data.desc,
+    solution: data.solution,
+    fakta: faktaTerpilih.map((kode) => faktaDeskripsi[kode]).join(", ")
+  };
 
   resultBox.className = `result-card ${data.level}`;
   document.getElementById("riskBadge").textContent = data.badge;
@@ -279,19 +501,54 @@ form.addEventListener("submit", (e) => {
   document.getElementById("modusDesc").textContent = data.desc;
   document.getElementById("modusSolution").textContent = data.solution;
 
-  document.getElementById("traceFacts").textContent = faktaTerpilih
-    .map((kode) => faktaDeskripsi[kode])
-    .join(", ");
+  const nowStr = new Date().toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+  document.getElementById("printTimestamp").textContent = `Waktu Pemeriksaan: ${nowStr}`;
+
+  const flowChainEl = document.getElementById("inferenceFlowChain");
+  const ruleChipText = primaryRuleId ? `Aturan ${primaryRuleId}` : "Evaluasi Parsial";
+  flowChainEl.innerHTML = `
+    <span class="flow-chip">Working Memory [${faktaTerpilih.join(", ")}]</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-chip rule">${ruleChipText}</span>
+    <span class="flow-arrow">&rarr;</span>
+    <span class="flow-chip conclusion">Konklusi [${konklusi}]</span>
+  `;
+
+  document.getElementById("traceFacts").textContent = lastDiagnosisPayload.fakta;
 
   document.getElementById("traceRules").textContent =
     firedRules.length > 0
       ? firedRules.join(" | ")
       : "Tidak ada aturan penuh yang terpicu (evaluasi parsial).";
 
+  const evalListEl = document.getElementById("ruleEvaluationList");
+  const toggleLogBtn = document.getElementById("toggleRuleLogBtn");
+  toggleLogBtn.textContent = "Tampilkan Semua Aturan";
+  toggleLogBtn.setAttribute("aria-expanded", "false");
+
+  evalListEl.innerHTML = evaluations
+    .map(
+      (ev) => `
+      <li class="rule-eval-item ${ev.fired ? "fired" : "unfired collapsed"}">
+        <div class="eval-left">
+          <span class="eval-code">${ev.id}</span>
+          <div>
+            <strong>${ev.label}</strong> (${ev.target})<br />
+            <span style="color: var(--ink-secondary);">${ev.reason}</span>
+          </div>
+        </div>
+        <span class="eval-status ${ev.fired ? "active" : "inactive"}">${ev.fired ? "AKTIF (FIRED)" : "TIDAK TERPENUHI"}</span>
+      </li>
+    `
+    )
+    .join("");
+
   resultBox.classList.remove("hidden");
   resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  // Simpan ke Riwayat Sesi
   const waktu = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
   sessionHistory.unshift({
     kode: konklusi,
@@ -301,6 +558,20 @@ form.addEventListener("submit", (e) => {
     waktu
   });
   renderHistory();
+});
+
+// Toggle Tampilkan Semua Aturan di Explanation Facility
+document.getElementById("toggleRuleLogBtn").addEventListener("click", (e) => {
+  const btn = e.currentTarget;
+  const unfiredItems = document.querySelectorAll(".rule-eval-item.unfired");
+  const isExpanding = btn.getAttribute("aria-expanded") === "false";
+
+  unfiredItems.forEach((item) => {
+    item.classList.toggle("collapsed", !isExpanding);
+  });
+
+  btn.setAttribute("aria-expanded", String(isExpanding));
+  btn.textContent = isExpanding ? "Sembunyikan Aturan Tidak Aktif" : "Tampilkan Semua Aturan";
 });
 
 function renderHistory() {
@@ -333,8 +604,53 @@ clearHistoryBtn.addEventListener("click", () => {
 // Reset Form
 resetBtn.addEventListener("click", () => {
   form.reset();
+  rawMessageInput.value = "";
+  autoResizeTextarea();
+  urlInspectorInput.value = "";
+  scannerStatus.textContent = "Menunggu teks pesan...";
+  scannerStatus.classList.remove("found");
+  urlInspectorStatus.textContent = "Siap memeriksa tautan";
+  urlInspectorStatus.classList.remove("found");
+  urlInspectorResult.classList.add("hidden");
   updateCounter();
   resultBox.classList.add("hidden");
+});
+
+// Bagikan Kartu Peringatan Siap Kirim ke WhatsApp
+const shareWaBtn = document.getElementById("shareWaBtn");
+const shareWaText = document.getElementById("shareWaText");
+
+shareWaBtn.addEventListener("click", () => {
+  if (!lastDiagnosisPayload) return;
+
+  const pesanWa = [
+    `*PERINGATAN KEAMANAN DIGITAL | CekAman.id*`,
+    `Status: *${lastDiagnosisPayload.badge}*`,
+    `Modus: *${lastDiagnosisPayload.title}*`,
+    ``,
+    `*Ciri yang Ditemukan:*`,
+    `${lastDiagnosisPayload.fakta}`,
+    ``,
+    `*Penjelasan:*`,
+    `${lastDiagnosisPayload.desc}`,
+    ``,
+    `*Langkah Pencegahan:*`,
+    `${lastDiagnosisPayload.solution}`,
+    ``,
+    `Kanal Aduan Resmi: OJK 157 (iasc.ojk.go.id) | CekRekening.id | AduanNomor.id`
+  ].join("\n");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pesanWa).catch(() => {});
+  }
+
+  shareWaText.textContent = "Membuka WA...";
+  setTimeout(() => {
+    shareWaText.textContent = "Bagikan ke WA";
+  }, 2200);
+
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(pesanWa)}`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
 });
 
 // Salin Ringkasan Hasil
@@ -355,6 +671,11 @@ copyResultBtn.addEventListener("click", () => {
       copyBtnText.textContent = "Salin Hasil";
     }, 2000);
   });
+});
+
+// Cetak / Simpan Laporan Hasil Analisis (Print-to-PDF)
+document.getElementById("printResultBtn").addEventListener("click", () => {
+  window.print();
 });
 
 // Toggle Mobile Menu
@@ -382,158 +703,28 @@ document.querySelectorAll(".faq-question").forEach((btn) => {
   });
 });
 
-// ============================================================
-// SCROLL-LINKED COMPANION CHARACTER & BACK TO TOP
-// ============================================================
-
-const companionWidget = document.getElementById("companionWidget");
-const companionBubble = document.getElementById("companionBubble");
-const toggleBubbleBtn = document.getElementById("toggleBubbleBtn");
-const companionStage = document.getElementById("companionStage");
-const companionText = document.getElementById("companionText");
-const companionScrollFill = document.getElementById("companionScrollFill");
-const companionAvatar = document.getElementById("companionAvatar");
-const leftEye = document.getElementById("leftEye");
-const rightEye = document.getElementById("rightEye");
-const antennaDot = document.getElementById("antennaDot");
-const mouthPath = document.getElementById("mouthPath");
-const magnifierProp = document.getElementById("magnifierProp");
+// Scroll-Progress Ring + Back to Top
 const backToTopBtn = document.getElementById("backToTopBtn");
+const progressRingFill = document.getElementById("progressRingFill");
+const ringCircumference = 2 * Math.PI * 19;
 
-const sectionStates = {
-  hero: {
-    stage: "01 • Siaga",
-    text: "Halo! Ada pesan mencurigakan masuk? Scroll ke bawah untuk mulai periksa.",
-    eyeColor: "#5eead4",
-    antenna: "#136f63",
-    mouth: "M27 44C29 45.5 35 45.5 37 44",
-    magnifier: "0"
-  },
-  "cara-kerja": {
-    stage: "02 • Alur Penalaran",
-    text: "Sistem memakai Forward Chaining: dari ciri pesan menuju kesimpulan modus.",
-    eyeColor: "#5eead4",
-    antenna: "#136f63",
-    mouth: "M27 44C29 45.5 35 45.5 37 44",
-    magnifier: "0"
-  },
-  konsultasi: {
-    stage: "03 • Mode Periksa",
-    text: "Centang ciri yang sesuai dengan pesan, atau klik contoh kasus di atas!",
-    eyeColor: "#fde047",
-    antenna: "#eab308",
-    mouth: "M28 44.5H36",
-    magnifier: "1"
-  },
-  "basis-pengetahuan": {
-    stage: "04 • Basis Pengetahuan",
-    text: "Di sini daftar kamus kode (G & M) serta 10 aturan logika (R1–R10) sistem.",
-    eyeColor: "#93c5fd",
-    antenna: "#2563eb",
-    mouth: "M27 44C29 45 35 45 37 44",
-    magnifier: "0"
-  },
-  "pusat-bantuan": {
-    stage: "05 • Tindak Lanjut",
-    text: "Terlanjur klik link atau transfer? Segera lapor lewat layanan resmi di sini.",
-    eyeColor: "#fbbf24",
-    antenna: "#d97706",
-    mouth: "M27 45C29 43.5 35 43.5 37 45",
-    magnifier: "0"
-  },
-  faq: {
-    stage: "06 • Tanya Jawab",
-    text: "Semua analisis berjalan lokal di browser Anda—isi pesan tidak disimpan.",
-    eyeColor: "#5eead4",
-    antenna: "#136f63",
-    mouth: "M27 43.5C29.5 46 34.5 46 37 43.5",
-    magnifier: "0"
-  },
-  tentang: {
-    stage: "07 • Tentang Sistem",
-    text: "CekAman.id membantu literasi keamanan digital secara lokal dan bebas pelacakan.",
-    eyeColor: "#5eead4",
-    antenna: "#136f63",
-    mouth: "M27 43.5C29.5 46 34.5 46 37 43.5",
-    magnifier: "0"
-  }
-};
-
-let currentStageKey = "hero";
-
-function applyCompanionState(key) {
-  if (key === currentStageKey) return;
-  currentStageKey = key;
-  const st = sectionStates[key];
-  if (!st) return;
-
-  companionStage.textContent = st.stage;
-  companionText.textContent = st.text;
-  leftEye.setAttribute("fill", st.eyeColor);
-  rightEye.setAttribute("fill", st.eyeColor);
-  antennaDot.setAttribute("fill", st.antenna);
-  mouthPath.setAttribute("d", st.mouth);
-  magnifierProp.setAttribute("opacity", st.magnifier);
-
-  companionAvatar.classList.remove("bounce");
-  void companionAvatar.offsetWidth;
-  companionAvatar.classList.add("bounce");
-}
-
-toggleBubbleBtn.addEventListener("click", () => {
-  const minimized = companionBubble.classList.toggle("minimized");
-  toggleBubbleBtn.innerHTML = minimized ? "+" : "&minus;";
-});
-
-companionAvatar.addEventListener("click", () => {
-  companionBubble.classList.remove("minimized");
-  toggleBubbleBtn.innerHTML = "&minus;";
-  companionAvatar.classList.remove("bounce");
-  void companionAvatar.offsetWidth;
-  companionAvatar.classList.add("bounce");
-});
-
-const trackedSections = [
-  "cara-kerja",
-  "konsultasi",
-  "basis-pengetahuan",
-  "pusat-bantuan",
-  "faq",
-  "tentang"
-];
-
-window.addEventListener("scroll", () => {
+function updateScrollProgress() {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+  const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+  const offset = ringCircumference - progress * ringCircumference;
 
-  companionScrollFill.style.height = `${progress}%`;
+  progressRingFill.style.strokeDashoffset = offset;
 
-  // Back to Top visibility
-  if (scrollTop > 360) {
+  if (scrollTop > 260) {
     backToTopBtn.classList.add("show");
   } else {
     backToTopBtn.classList.remove("show");
   }
+}
 
-  // Determine active section
-  const triggerY = scrollTop + window.innerHeight * 0.35;
-  let activeKey = "hero";
-
-  for (const id of trackedSections) {
-    const el = document.getElementById(id);
-    if (el && triggerY >= el.offsetTop) {
-      activeKey = id;
-    }
-  }
-
-  // Jika sudah mentok paling bawah halaman, pastikan tahap terakhir (07 • Tentang Sistem) aktif
-  if (scrollTop + window.innerHeight >= document.documentElement.scrollHeight - 24) {
-    activeKey = "tentang";
-  }
-
-  applyCompanionState(activeKey);
-});
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+updateScrollProgress();
 
 backToTopBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
