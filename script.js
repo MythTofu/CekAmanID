@@ -354,10 +354,20 @@ function analisisStrukturUrl(rawInput) {
   let cleanUrl = rawInput.trim();
   if (!cleanUrl) return null;
 
+  // Ekstrak URL jika pengguna tidak sengaja menempel format Markdown [teks](url)
+  const markdownMatch = cleanUrl.match(/\[[^\]]*\]\((https?:\/\/[^)]+)\)/i);
+  if (markdownMatch) {
+    cleanUrl = markdownMatch[1].trim();
+  }
+
+  // Hapus tanda kurung siku/sudut atau tanda kutip pembungkus di awal & akhir
+  cleanUrl = cleanUrl.replace(/^[\[<("']+|[\]>)"']+$/g, "").trim();
+
   if (!/^https?:\/\//i.test(cleanUrl)) {
     cleanUrl = "http://" + cleanUrl;
   }
 
+  // ... lanjutkan ke blok try { parsed = new URL(cleanUrl); } seperti sebelumnya
   let parsed;
   try {
     parsed = new URL(cleanUrl);
