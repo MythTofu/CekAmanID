@@ -588,6 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modusSolution = document.getElementById("modusSolution");
   const traceFactsList = document.getElementById("traceFactsList");
   const humanExplanationText = document.getElementById("humanExplanationText");
+  const ruleTraceOutput = document.getElementById("ruleTraceOutput");
   const printTimestamp = document.getElementById("printTimestamp");
 
   const shareWaBtn = document.getElementById("shareWaBtn");
@@ -871,6 +872,45 @@ document.addEventListener("DOMContentLoaded", () => {
         firedRules
       );
     }
+        if (ruleTraceOutput) {
+      const firedOnly = PRODUCTION_RULES.filter((rule) =>
+        rule.check(workingMemory)
+      );
+      const skippedCount = PRODUCTION_RULES.length - firedOnly.length;
+
+      if (firedOnly.length === 0) {
+        ruleTraceOutput.innerHTML = `
+          <div class="trace-step false-rule">
+            <span class="trace-badge skipped">INFO</span>
+            Tidak ada aturan risiko tinggi yang aktif (${PRODUCTION_RULES.length} aturan dievaluasi).
+          </div>
+        `;
+      } else {
+        const ruleTraceHtml = firedOnly
+          .map((rule) => {
+            const conclusionLabel = MODUS_CATALOG[rule.conclusion]
+              ? `${rule.conclusion} (${MODUS_CATALOG[rule.conclusion].title})`
+              : rule.conclusion;
+
+            return `
+              <div class="trace-step">
+                <span class="trace-badge fired">FIRED</span>
+                <strong>${rule.id}</strong> &rarr; <strong>${conclusionLabel}</strong>
+                <div class="trace-desc">Pola: ${rule.desc}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        ruleTraceOutput.innerHTML = `
+          ${ruleTraceHtml}
+          <div class="trace-summary-note">
+            ${firedOnly.length} aturan aktif &bull; ${skippedCount} aturan lainnya tidak terpenuhi (FALSE)
+          </div>
+        `;
+      }
+    }
+
 
     resultBox.classList.remove("hidden");
     resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
